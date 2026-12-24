@@ -1,0 +1,619 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 1. Global Safety Net: Default-deny catch-all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Primitive Helpers ---
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedEmailUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isBootstrapTeacher() {
+      return isVerifiedEmailUser() && request.auth.token.email == 'nguyenannhan1976@gmail.com';
+    }
+
+    function isTeacher() {
+      return isBootstrapTeacher() || (isVerifiedEmailUser() && exists(/databases/$(database)/documents/admins/$(request.auth.uid)));
+    }
+
+    // Cost-safe teacher check for list queries (no get/exists inside allow list)
+    function isTeacherForList() {
+      return isBootstrapTeacher() || (isVerifiedEmailUser() && resource.data.ownerUid == request.auth.uid);
+    }
+
+    function isValidGrade(g) {
+      return g in ['Lớp 3', 'Lớp 4', 'Lớp 5'];
+    }
+
+    function isValidSubmissionStatus(st) {
+      return st in ['Chờ chấm', 'Chờ chấm thực hành', 'Đã đánh giá'];
+    }
+
+    // --- Validation Blueprints ---
+    function isValidAdmin(data) {
+      return data.keys().hasAll(['uid', 'email', 'createdAt'])
+        && data.keys().hasOnly(['uid', 'email', 'displayName', 'createdAt'])
+        && isValidId(data.uid)
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 200
+        && (!('displayName' in data) || (data.displayName is string && data.displayName.size() <= 200))
+        && data.createdAt is timestamp;
+    }
+
+    function isValidShareCode(data, codeId) {
+      return data.keys().hasAll(['shareCode', 'targetType', 'targetId', 'ownerUid', 'createdAt'])
+        && data.keys().hasOnly(['shareCode', 'targetType', 'targetId', 'ownerUid', 'createdAt'])
+        && data.shareCode == codeId
+        && isValidId(data.shareCode)
+        && data.targetType in ['worksheet', 'game']
+        && isValidId(data.targetId)
+        && data.ownerUid is string && data.ownerUid.size() <= 128
+        && data.createdAt is timestamp;
+    }
+
+    function isValidWorksheet(data, wsId) {
+      return data.keys().hasAll(['id', 'schoolName', 'grade', 'lessonTitle', 'studentType', 'exercises', 'ownerUid', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly([
+          'id', 'shareCode', 'schoolName', 'grade', 'lessonTitle', 'studentType',
+          'exercises', 'bonusStarChallenge', 'sourceMaterialId', 'sourceMaterialName',
+          'analysisVersion', 'isApprovedByTeacher', 'isPublished', 'publishedAt',
+          'ownerUid', 'createdAtIso', 'createdAt', 'updatedAt'
+        ])
+        && data.id == wsId
+        && isValidId(data.id)
+        && (!('shareCode' in data) || (data.shareCode is string && data.shareCode.size() <= 64))
+        && data.schoolName is string && data.schoolName.size() >= 1 && data.schoolName.size() <= 300
+        && isValidGrade(data.grade)
+        && data.lessonTitle is string && data.lessonTitle.size() >= 1 && data.lessonTitle.size() <= 300
+        && data.studentType is string && data.studentType.size() >= 1 && data.studentType.size() <= 100
+        && data.exercises is list && data.exercises.size() <= 60
+        && (!('bonusStarChallenge' in data) || (data.bonusStarChallenge is string && data.bonusStarChallenge.size() <= 1000))
+        && (!('sourceMaterialId' in data) || (data.sourceMaterialId is string && data.sourceMaterialId.size() <= 128))
+        && (!('sourceMaterialName' in data) || (data.sourceMaterialName is string && data.sourceMaterialName.size() <= 300))
+        && (!('analysisVersion' in data) || (data.analysisVersion is string && data.analysisVersion.size() <= 128))
+        && (!('isApprovedByTeacher' in data) || data.isApprovedByTeacher is bool)
+        && (!('isPublished' in data) || data.isPublished is bool)
+        && (!('publishedAt' in data) || (data.publishedAt is string && data.publishedAt.size() <= 64))
+        && data.ownerUid is string && data.ownerUid.size() >= 1 && data.ownerUid.size() <= 128
+        && (!('createdAtIso' in data) || (data.createdAtIso is string && data.createdAtIso.size() <= 64))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidWorksheetSubmission(data, wsId, subId) {
+      return data.keys().hasAll(['id', 'worksheetId', 'lessonTitle', 'grade', 'studentName', 'className', 'submittedAt', 'answers', 'status', 'createdAt'])
+        && data.keys().hasOnly([
+          'id', 'worksheetId', 'worksheetShareCode', 'lessonTitle', 'grade',
+          'studentKey', 'studentName', 'className', 'computerNumber', 'submittedAt', 'answers',
+          'exerciseScores', 'detailedResults', 'questionSnapshots', 'bonusAnswer', 'score',
+          'provisionalScore', 'autoGradedScore', 'manualPendingCount',
+          'officialScore', 'stars', 'teacherComment', 'questionNotes',
+          'remediationCompleted', 'remediationAt', 'teacherReviewedAt', 'status',
+          'timeSpentSeconds', 'version', 'correctCount', 'incorrectCount', 'partialCount',
+          'unansweredCount', 'rawAnswers', 'idempotencyKey', 'verifiedByServer',
+          'sheetsSyncStatus', 'sheetsSyncedAt', 'sheetsSyncError',
+          'createdAt', 'updatedAt'
+        ])
+        && data.id == subId
+        && isValidId(data.id)
+        && data.worksheetId == wsId
+        && isValidId(data.worksheetId)
+        && (!('worksheetShareCode' in data) || (data.worksheetShareCode is string && data.worksheetShareCode.size() <= 64))
+        && data.lessonTitle is string && data.lessonTitle.size() >= 1 && data.lessonTitle.size() <= 300
+        && isValidGrade(data.grade)
+        && (!('studentKey' in data) || (data.studentKey is string && data.studentKey.size() <= 200))
+        && data.studentName is string && data.studentName.size() >= 1 && data.studentName.size() <= 150
+        && data.className is string && data.className.size() >= 1 && data.className.size() <= 50
+        && (!('computerNumber' in data) || (data.computerNumber is string && data.computerNumber.size() <= 50))
+        && data.submittedAt is string && data.submittedAt.size() <= 64
+        && data.answers is map && data.answers.size() <= 100
+        && (!('exerciseScores' in data) || (data.exerciseScores is map && data.exerciseScores.size() <= 100))
+        && (!('detailedResults' in data) || (data.detailedResults is map && data.detailedResults.size() <= 100))
+        && (!('questionSnapshots' in data) || (data.questionSnapshots is map && data.questionSnapshots.size() <= 100))
+        && (!('bonusAnswer' in data) || (data.bonusAnswer is string && data.bonusAnswer.size() <= 2000))
+        && (!('score' in data) || (data.score is number && data.score >= 0 && data.score <= 10))
+        && (!('provisionalScore' in data) || (data.provisionalScore is number && data.provisionalScore >= 0 && data.provisionalScore <= 10))
+        && (!('autoGradedScore' in data) || (data.autoGradedScore is number && data.autoGradedScore >= 0 && data.autoGradedScore <= 10))
+        && (!('manualPendingCount' in data) || (data.manualPendingCount is number && data.manualPendingCount >= 0 && data.manualPendingCount <= 100))
+        && (!('officialScore' in data) || (data.officialScore is number && data.officialScore >= 0 && data.officialScore <= 10))
+        && (!('stars' in data) || (data.stars is number && data.stars >= 1 && data.stars <= 3))
+        && (!('teacherComment' in data) || (data.teacherComment is string && data.teacherComment.size() <= 2000))
+        && (!('questionNotes' in data) || (data.questionNotes is map && data.questionNotes.size() <= 100))
+        && (!('remediationCompleted' in data) || data.remediationCompleted is bool)
+        && (!('remediationAt' in data) || (data.remediationAt is string && data.remediationAt.size() <= 64))
+        && (!('teacherReviewedAt' in data) || (data.teacherReviewedAt is string && data.teacherReviewedAt.size() <= 64))
+        && isValidSubmissionStatus(data.status)
+        && (!('timeSpentSeconds' in data) || (data.timeSpentSeconds is number && data.timeSpentSeconds >= 0 && data.timeSpentSeconds <= 86400))
+        && (!('version' in data) || (data.version is string && data.version.size() <= 128))
+        && (!('correctCount' in data) || (data.correctCount is number && data.correctCount >= 0 && data.correctCount <= 100))
+        && (!('incorrectCount' in data) || (data.incorrectCount is number && data.incorrectCount >= 0 && data.incorrectCount <= 100))
+        && (!('partialCount' in data) || (data.partialCount is number && data.partialCount >= 0 && data.partialCount <= 100))
+        && (!('unansweredCount' in data) || (data.unansweredCount is number && data.unansweredCount >= 0 && data.unansweredCount <= 100))
+        && (!('rawAnswers' in data) || (data.rawAnswers is map && data.rawAnswers.size() <= 20))
+        && (!('idempotencyKey' in data) || (data.idempotencyKey is string && data.idempotencyKey.size() <= 128))
+        && (!('verifiedByServer' in data) || data.verifiedByServer is bool)
+        && (!('sheetsSyncStatus' in data) || data.sheetsSyncStatus in ['pending', 'synced', 'error'])
+        && (!('sheetsSyncedAt' in data) || (data.sheetsSyncedAt is string && data.sheetsSyncedAt.size() <= 64))
+        && (!('sheetsSyncError' in data) || (data.sheetsSyncError is string && data.sheetsSyncError.size() <= 500))
+        && data.createdAt is timestamp
+        && (!('updatedAt' in data) || data.updatedAt is timestamp);
+    }
+
+    function isValidGame(data, gId) {
+      return data.keys().hasAll(['id', 'title', 'grade', 'lessonTitle', 'gameType', 'questions', 'ownerUid', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly([
+          'id', 'shareCode', 'title', 'grade', 'lessonTitle', 'gameType',
+          'difficulty', 'questions', 'memoryPairs', 'matchingPairs',
+          'sequenceItems', 'crosswordItems', 'timePerQuestionSeconds',
+          'isPublished', 'publishedAt', 'sourceMaterialId', 'analysisVersion',
+          'ownerUid', 'createdAtIso', 'createdAt', 'updatedAt'
+        ])
+        && data.id == gId
+        && isValidId(data.id)
+        && (!('shareCode' in data) || (data.shareCode is string && data.shareCode.size() <= 64))
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 300
+        && isValidGrade(data.grade)
+        && data.lessonTitle is string && data.lessonTitle.size() >= 1 && data.lessonTitle.size() <= 300
+        && data.gameType is string && data.gameType.size() >= 1 && data.gameType.size() <= 64
+        && (!('difficulty' in data) || (data.difficulty is string && data.difficulty.size() <= 64))
+        && data.questions is list && data.questions.size() <= 50
+        && (!('memoryPairs' in data) || (data.memoryPairs is list && data.memoryPairs.size() <= 50 && (data.memoryPairs.size() == 0 || data.memoryPairs[0] is map)))
+        && (!('matchingPairs' in data) || (data.matchingPairs is list && data.matchingPairs.size() <= 50 && (data.matchingPairs.size() == 0 || data.matchingPairs[0] is map)))
+        && (!('sequenceItems' in data) || (data.sequenceItems is list && data.sequenceItems.size() <= 50 && (data.sequenceItems.size() == 0 || data.sequenceItems[0] is map)))
+        && (!('crosswordItems' in data) || (data.crosswordItems is list && data.crosswordItems.size() <= 50 && (data.crosswordItems.size() == 0 || data.crosswordItems[0] is map)))
+        && (!('timePerQuestionSeconds' in data) || (data.timePerQuestionSeconds is number && data.timePerQuestionSeconds >= 5 && data.timePerQuestionSeconds <= 300))
+        && (!('isPublished' in data) || data.isPublished is bool)
+        && (!('publishedAt' in data) || (data.publishedAt is string && data.publishedAt.size() <= 64))
+        && (!('sourceMaterialId' in data) || (data.sourceMaterialId is string && data.sourceMaterialId.size() <= 128))
+        && (!('analysisVersion' in data) || (data.analysisVersion is string && data.analysisVersion.size() <= 128))
+        && data.ownerUid is string && data.ownerUid.size() >= 1 && data.ownerUid.size() <= 128
+        && (!('createdAtIso' in data) || (data.createdAtIso is string && data.createdAtIso.size() <= 64))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidGameSession(data, gId, sessId) {
+      return data.keys().hasAll(['id', 'gameId', 'grade', 'lessonTitle', 'studentName', 'className', 'score', 'correctCount', 'totalQuestions', 'playedAt', 'createdAt'])
+        && data.keys().hasOnly([
+          'id', 'gameId', 'gameTitle', 'grade', 'lessonTitle', 'gameType',
+          'studentKey', 'studentName', 'className', 'computerNumber', 'avatar', 'score',
+          'correctCount', 'totalQuestions', 'totalMoves', 'timeSpentSeconds',
+          'maxStreak', 'answers', 'questionSnapshots', 'playedAt', 'version',
+          'incorrectCount', 'partialCount', 'unansweredCount',
+          'teacherComment', 'questionNotes', 'remediationCompleted', 'remediationAt',
+          'teacherReviewedAt', 'idempotencyKey', 'verifiedByServer',
+          'sheetsSyncStatus', 'sheetsSyncedAt', 'createdAt', 'updatedAt'
+        ])
+        && data.id == sessId
+        && isValidId(data.id)
+        && data.gameId == gId
+        && isValidId(data.gameId)
+        && (!('gameTitle' in data) || (data.gameTitle is string && data.gameTitle.size() <= 300))
+        && isValidGrade(data.grade)
+        && data.lessonTitle is string && data.lessonTitle.size() >= 1 && data.lessonTitle.size() <= 300
+        && (!('gameType' in data) || (data.gameType is string && data.gameType.size() <= 64))
+        && (!('studentKey' in data) || (data.studentKey is string && data.studentKey.size() <= 200))
+        && data.studentName is string && data.studentName.size() >= 1 && data.studentName.size() <= 150
+        && data.className is string && data.className.size() >= 1 && data.className.size() <= 50
+        && (!('computerNumber' in data) || (data.computerNumber is string && data.computerNumber.size() <= 50))
+        && (!('avatar' in data) || (data.avatar is string && data.avatar.size() <= 32))
+        && data.score is number && data.score >= 0 && data.score <= 100000
+        && data.correctCount is number && data.correctCount >= 0 && data.correctCount <= 100
+        && data.totalQuestions is number && data.totalQuestions >= 1 && data.totalQuestions <= 100
+        && (!('totalMoves' in data) || (data.totalMoves is number && data.totalMoves >= 0 && data.totalMoves <= 1000))
+        && (!('timeSpentSeconds' in data) || (data.timeSpentSeconds is number && data.timeSpentSeconds >= 0 && data.timeSpentSeconds <= 86400))
+        && (!('maxStreak' in data) || (data.maxStreak is number && data.maxStreak >= 0 && data.maxStreak <= 100))
+        && (!('answers' in data) || (data.answers is list && data.answers.size() <= 100))
+        && (!('questionSnapshots' in data) || (data.questionSnapshots is map && data.questionSnapshots.size() <= 100))
+        && data.playedAt is string && data.playedAt.size() <= 64
+        && (!('version' in data) || (data.version is string && data.version.size() <= 128))
+        && (!('incorrectCount' in data) || (data.incorrectCount is number && data.incorrectCount >= 0 && data.incorrectCount <= 100))
+        && (!('partialCount' in data) || (data.partialCount is number && data.partialCount >= 0 && data.partialCount <= 100))
+        && (!('unansweredCount' in data) || (data.unansweredCount is number && data.unansweredCount >= 0 && data.unansweredCount <= 100))
+        && (!('teacherComment' in data) || (data.teacherComment is string && data.teacherComment.size() <= 2000))
+        && (!('questionNotes' in data) || (data.questionNotes is map && data.questionNotes.size() <= 100))
+        && (!('remediationCompleted' in data) || data.remediationCompleted is bool)
+        && (!('remediationAt' in data) || (data.remediationAt is string && data.remediationAt.size() <= 64))
+        && (!('teacherReviewedAt' in data) || (data.teacherReviewedAt is string && data.teacherReviewedAt.size() <= 64))
+        && (!('idempotencyKey' in data) || (data.idempotencyKey is string && data.idempotencyKey.size() <= 128))
+        && (!('verifiedByServer' in data) || data.verifiedByServer is bool)
+        && (!('sheetsSyncStatus' in data) || data.sheetsSyncStatus in ['pending', 'synced', 'error'])
+        && (!('sheetsSyncedAt' in data) || (data.sheetsSyncedAt is string && data.sheetsSyncedAt.size() <= 64))
+        && data.createdAt is timestamp
+        && (!('updatedAt' in data) || data.updatedAt is timestamp);
+    }
+
+    function isValidMaterial(data, matId) {
+      return data.keys().hasAll(['id', 'grade', 'lessonTitle', 'sourceType', 'ownerUid', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly([
+          'id', 'grade', 'lessonTitle', 'schoolYear', 'bookSeries', 'documentVersion', 'tags',
+          'sourceType', 'manualText', 'files', 'analysis', 'ownerUid', 'createdAt', 'updatedAt'
+        ])
+        && data.id == matId
+        && isValidId(data.id)
+        && isValidGrade(data.grade)
+        && data.lessonTitle is string && data.lessonTitle.size() >= 1 && data.lessonTitle.size() <= 300
+        && (!('schoolYear' in data) || (data.schoolYear is string && data.schoolYear.size() <= 64))
+        && (!('bookSeries' in data) || (data.bookSeries is string && data.bookSeries.size() <= 120))
+        && (!('documentVersion' in data) || (data.documentVersion is string && data.documentVersion.size() <= 64))
+        && (!('tags' in data) || (data.tags is list && data.tags.size() <= 30))
+        && data.sourceType in ['existing', 'upload', 'manual']
+        && (!('manualText' in data) || (data.manualText is string && data.manualText.size() <= 50000))
+        && (!('files' in data) || (data.files is list && data.files.size() <= 20))
+        && (!('analysis' in data) || data.analysis is map)
+        && data.ownerUid is string && data.ownerUid.size() >= 1 && data.ownerUid.size() <= 128
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidQuestionBankShard(data, entryId) {
+      return data.keys().hasAll([
+          'id', 'bankKey', 'shardIndex', 'grade', 'lessonTitle',
+          'bucket', 'items', 'ownerUid', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'bankKey', 'shardIndex', 'grade', 'lessonTitle',
+          'sourceMaterialId', 'analysisVersion', 'difficulty',
+          'includeExtensionQuestions', 'bucket', 'items', 'ownerUid',
+          'createdAt', 'updatedAt'
+        ])
+        && data.id == entryId
+        && isValidId(data.id)
+        && data.bankKey is string && data.bankKey.size() >= 1 && data.bankKey.size() <= 500
+        && data.shardIndex is number && data.shardIndex >= 0 && data.shardIndex <= 1000
+        && isValidGrade(data.grade)
+        && data.lessonTitle is string && data.lessonTitle.size() >= 1 && data.lessonTitle.size() <= 300
+        && (!('sourceMaterialId' in data) || (data.sourceMaterialId is string && data.sourceMaterialId.size() <= 128))
+        && (!('analysisVersion' in data) || (data.analysisVersion is string && data.analysisVersion.size() <= 128))
+        && (!('difficulty' in data) || (data.difficulty is string && data.difficulty.size() <= 64))
+        && (!('includeExtensionQuestions' in data) || data.includeExtensionQuestions is bool)
+        && data.bucket in ['questions', 'memoryPairs', 'matchingPairs', 'sequenceItems', 'crosswordItems', 'worksheetExercises']
+        && data.items is list && data.items.size() <= 100
+        && data.ownerUid is string && data.ownerUid.size() >= 1 && data.ownerUid.size() <= 128
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidSheetsConfig(data, cfgId) {
+      return data.keys().hasAll(['id', 'ownerUid', 'updatedAt'])
+        && data.keys().hasOnly([
+          'id', 'webAppUrl', 'spreadsheetId', 'spreadsheetUrl', 'spreadsheetName',
+          'lastSyncedAt', 'lastStatus', 'totalSynced', 'ownerUid', 'updatedAt'
+        ])
+        && data.id == cfgId
+        && isValidId(data.id)
+        && (!('webAppUrl' in data) || (data.webAppUrl is string && data.webAppUrl.size() <= 1000))
+        && (!('spreadsheetId' in data) || (data.spreadsheetId is string && data.spreadsheetId.size() <= 200))
+        && (!('spreadsheetUrl' in data) || (data.spreadsheetUrl is string && data.spreadsheetUrl.size() <= 1000))
+        && (!('spreadsheetName' in data) || (data.spreadsheetName is string && data.spreadsheetName.size() <= 300))
+        && (!('lastSyncedAt' in data) || (data.lastSyncedAt is string && data.lastSyncedAt.size() <= 64))
+        && (!('lastStatus' in data) || (data.lastStatus is string && data.lastStatus.size() <= 64))
+        && (!('totalSynced' in data) || (data.totalSynced is number && data.totalSynced >= 0))
+        && data.ownerUid is string && data.ownerUid.size() >= 1 && data.ownerUid.size() <= 128
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidMaterialAnalysisJob(data, jobId) {
+      return data.keys().hasAll([
+          'id', 'grade', 'lessonTitle', 'sourceType', 'status',
+          'chunksCompleted', 'chunksTotal', 'chunks', 'ownerUid', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'grade', 'lessonTitle', 'schoolYear', 'sourceType', 'contentHash',
+          'extractionMethod', 'totalPages', 'isScannedPdf', 'ocrPages',
+          'status', 'failedStage', 'lastError', 'lastErrorStatus', 'lastErrorRetryable',
+          'quotaKind', 'retrySource', 'quotaMetric', 'retryAfterMs', 'nextRetryAt', 'pausedReason',
+          'chunksCompleted', 'chunksTotal', 'missingChunkLabels', 'hasManualEntries', 'manualChunkCount',
+          'chunks', 'warnings', 'materialId', 'extractionDurationMs', 'totalDurationMs',
+          'createdAtIso', 'ownerUid', 'createdAt', 'updatedAt'
+        ])
+        && data.id == jobId
+        && isValidId(data.id)
+        && isValidGrade(data.grade)
+        && data.lessonTitle is string && data.lessonTitle.size() >= 1 && data.lessonTitle.size() <= 300
+        && (!('schoolYear' in data) || (data.schoolYear is string && data.schoolYear.size() <= 64))
+        && data.sourceType in ['upload', 'manual']
+        && (!('contentHash' in data) || (data.contentHash is string && data.contentHash.size() <= 128))
+        && (!('extractionMethod' in data) || (data.extractionMethod is string && data.extractionMethod.size() <= 64))
+        && (!('totalPages' in data) || (data.totalPages is number && data.totalPages >= 0 && data.totalPages <= 500))
+        && (!('isScannedPdf' in data) || data.isScannedPdf is bool)
+        && (!('ocrPages' in data) || (data.ocrPages is list && data.ocrPages.size() <= 100))
+        && data.status in ['pending', 'running', 'paused_error', 'paused_service', 'completed', 'cancelled']
+        && (!('failedStage' in data) || (data.failedStage is string && data.failedStage.size() <= 64))
+        && (!('lastError' in data) || (data.lastError is string && data.lastError.size() <= 2000))
+        && (!('lastErrorStatus' in data) || (data.lastErrorStatus is number && data.lastErrorStatus >= 0 && data.lastErrorStatus <= 600))
+        && (!('lastErrorRetryable' in data) || data.lastErrorRetryable is bool)
+        && (!('quotaKind' in data) || (data.quotaKind is string && data.quotaKind.size() <= 64))
+        && (!('retrySource' in data) || (data.retrySource is string && data.retrySource.size() <= 64))
+        && (!('quotaMetric' in data) || (data.quotaMetric is string && data.quotaMetric.size() <= 300))
+        && (!('retryAfterMs' in data) || (data.retryAfterMs is number && data.retryAfterMs >= 0 && data.retryAfterMs <= 86400000))
+        && (!('nextRetryAt' in data) || (data.nextRetryAt is string && data.nextRetryAt.size() <= 64))
+        && (!('pausedReason' in data) || (data.pausedReason is string && data.pausedReason.size() <= 64))
+        && data.chunksCompleted is number && data.chunksCompleted >= 0 && data.chunksCompleted <= 100
+        && data.chunksTotal is number && data.chunksTotal >= 0 && data.chunksTotal <= 100
+        && (!('missingChunkLabels' in data) || (data.missingChunkLabels is list && data.missingChunkLabels.size() <= 100))
+        && (!('hasManualEntries' in data) || data.hasManualEntries is bool)
+        && (!('manualChunkCount' in data) || (data.manualChunkCount is number && data.manualChunkCount >= 0 && data.manualChunkCount <= 100))
+        && data.chunks is list && data.chunks.size() <= 100
+        && (!('warnings' in data) || (data.warnings is list && data.warnings.size() <= 100))
+        && (!('materialId' in data) || (data.materialId is string && data.materialId.size() <= 128))
+        && (!('extractionDurationMs' in data) || (data.extractionDurationMs is number && data.extractionDurationMs >= 0))
+        && (!('totalDurationMs' in data) || (data.totalDurationMs is number && data.totalDurationMs >= 0))
+        && (!('createdAtIso' in data) || (data.createdAtIso is string && data.createdAtIso.size() <= 64))
+        && data.ownerUid is string && data.ownerUid.size() >= 1 && data.ownerUid.size() <= 128
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // --- Collection Rules ---
+
+    // Connection test doc
+    match /test/connection {
+      allow get: if true;
+    }
+
+    // Admin list (bootstrap teacher or existing admin)
+    match /admins/{adminId} {
+      allow get: if isValidId(adminId) && isSignedIn() && (request.auth.uid == adminId || isBootstrapTeacher());
+      allow list: if isBootstrapTeacher();
+      allow create: if isValidId(adminId)
+        && isBootstrapTeacher()
+        && isValidAdmin(incoming())
+        && incoming().createdAt == request.time;
+      allow update: if isValidId(adminId)
+        && isBootstrapTeacher()
+        && isValidAdmin(incoming())
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt;
+      allow delete: if isValidId(adminId) && isBootstrapTeacher();
+    }
+
+    // Share code lookup for students (get single code only, no listing)
+    match /shareCodes/{shareCode} {
+      allow get: if isValidId(shareCode);
+      allow list: if isTeacherForList();
+      allow create: if isValidId(shareCode)
+        && isTeacher()
+        && isValidShareCode(incoming(), shareCode)
+        && incoming().ownerUid == request.auth.uid
+        && incoming().createdAt == request.time;
+      allow update: if isValidId(shareCode)
+        && isTeacher()
+        && isValidShareCode(incoming(), shareCode)
+        && incoming().ownerUid == existing().ownerUid
+        && incoming().createdAt == existing().createdAt
+        && incoming().diff(existing()).affectedKeys().hasOnly(['targetType', 'targetId']);
+      allow delete: if isValidId(shareCode) && isTeacher();
+    }
+
+    // Worksheets (Students can get by exact ID; only authenticated Teachers can list/write)
+    match /worksheets/{worksheetId} {
+      allow get: if isValidId(worksheetId);
+      allow list: if isTeacherForList();
+      allow create: if isValidId(worksheetId)
+        && isTeacher()
+        && isValidWorksheet(incoming(), worksheetId)
+        && incoming().ownerUid == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(worksheetId)
+        && isTeacher()
+        && isValidWorksheet(incoming(), worksheetId)
+        && incoming().ownerUid == existing().ownerUid
+        && incoming().id == existing().id
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'shareCode', 'schoolName', 'grade', 'lessonTitle', 'studentType',
+          'exercises', 'bonusStarChallenge', 'sourceMaterialId', 'sourceMaterialName',
+          'analysisVersion', 'isApprovedByTeacher', 'isPublished', 'publishedAt', 'updatedAt'
+        ]);
+      allow delete: if isValidId(worksheetId) && isTeacher();
+
+      // Submissions subcollection
+      match /submissions/{submissionId} {
+        allow get: if isValidId(worksheetId) && isValidId(submissionId) && isTeacher();
+        allow list: if isBootstrapTeacher();
+        allow create: if isValidId(worksheetId)
+          && isValidId(submissionId)
+          && isValidWorksheetSubmission(incoming(), worksheetId, submissionId)
+          && incoming().createdAt == request.time
+          && exists(/databases/$(database)/documents/worksheets/$(worksheetId))
+          && get(/databases/$(database)/documents/worksheets/$(worksheetId)).data.get('isPublished', true) != false;
+        allow update: if isValidId(worksheetId)
+          && isValidId(submissionId)
+          && isTeacher()
+          && isValidWorksheetSubmission(incoming(), worksheetId, submissionId)
+          && incoming().id == existing().id
+          && incoming().worksheetId == existing().worksheetId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'score', 'provisionalScore', 'officialScore', 'stars',
+            'teacherComment', 'questionNotes', 'remediationCompleted',
+            'remediationAt', 'teacherReviewedAt', 'exerciseScores', 'status',
+            'sheetsSyncStatus', 'sheetsSyncedAt', 'sheetsSyncError', 'updatedAt'
+          ]);
+        allow delete: if isValidId(worksheetId) && isValidId(submissionId) && isTeacher();
+      }
+    }
+
+    // CollectionGroup rule for authenticated Teacher to query all student submissions across worksheets
+    match /{path=**}/submissions/{submissionId} {
+      allow list: if isBootstrapTeacher() && resource.data.worksheetId is string;
+    }
+
+    // Games (Students can get by exact ID; only authenticated Teachers can list/write)
+    match /games/{gameId} {
+      allow get: if isValidId(gameId);
+      allow list: if isTeacherForList();
+      allow create: if isValidId(gameId)
+        && isTeacher()
+        && isValidGame(incoming(), gameId)
+        && incoming().ownerUid == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(gameId)
+        && isTeacher()
+        && isValidGame(incoming(), gameId)
+        && incoming().ownerUid == existing().ownerUid
+        && incoming().id == existing().id
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'shareCode', 'title', 'grade', 'lessonTitle', 'gameType', 'difficulty',
+          'questions', 'memoryPairs', 'matchingPairs', 'sequenceItems', 'crosswordItems',
+          'timePerQuestionSeconds', 'isPublished', 'publishedAt', 'sourceMaterialId',
+          'analysisVersion', 'updatedAt'
+        ]);
+      allow delete: if isValidId(gameId) && isTeacher();
+
+      // Game Sessions subcollection
+      match /sessions/{sessionId} {
+        allow get: if isValidId(gameId) && isValidId(sessionId) && isTeacher();
+        allow list: if isBootstrapTeacher();
+        allow create: if isValidId(gameId)
+          && isValidId(sessionId)
+          && isValidGameSession(incoming(), gameId, sessionId)
+          && incoming().createdAt == request.time
+          && exists(/databases/$(database)/documents/games/$(gameId))
+          && get(/databases/$(database)/documents/games/$(gameId)).data.get('isPublished', true) != false;
+        allow update: if isValidId(gameId)
+          && isValidId(sessionId)
+          && isTeacher()
+          && isValidGameSession(incoming(), gameId, sessionId)
+          && incoming().id == existing().id
+          && incoming().gameId == existing().gameId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'teacherComment', 'questionNotes', 'remediationCompleted',
+            'remediationAt', 'teacherReviewedAt', 'sheetsSyncStatus',
+            'sheetsSyncedAt', 'updatedAt'
+          ]);
+        allow delete: if isValidId(gameId) && isValidId(sessionId) && isTeacher();
+      }
+    }
+
+    // CollectionGroup rule for Teacher to query all game sessions across games
+    match /{path=**}/sessions/{sessionId} {
+      allow list: if isBootstrapTeacher() && resource.data.gameId is string;
+    }
+
+    // Lesson Materials (Teacher only)
+    match /materials/{materialId} {
+      allow get: if isValidId(materialId) && isTeacher();
+      allow list: if isTeacherForList();
+      allow create: if isValidId(materialId)
+        && isTeacher()
+        && isValidMaterial(incoming(), materialId)
+        && incoming().ownerUid == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(materialId)
+        && isTeacher()
+        && isValidMaterial(incoming(), materialId)
+        && incoming().ownerUid == existing().ownerUid
+        && incoming().id == existing().id
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'grade', 'lessonTitle', 'schoolYear', 'bookSeries', 'documentVersion', 'tags',
+          'sourceType', 'manualText', 'files', 'analysis', 'updatedAt'
+        ]);
+      allow delete: if isValidId(materialId) && isTeacher();
+    }
+
+    // Google Sheets Sync Config (Teacher only - sensitive webAppUrl)
+    match /sheetsConfigs/{configId} {
+      allow get: if isValidId(configId) && isTeacher();
+      allow list: if isTeacherForList();
+      allow create: if isValidId(configId)
+        && isTeacher()
+        && isValidSheetsConfig(incoming(), configId)
+        && incoming().ownerUid == request.auth.uid
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(configId)
+        && isTeacher()
+        && isValidSheetsConfig(incoming(), configId)
+        && incoming().ownerUid == existing().ownerUid
+        && incoming().id == existing().id
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'webAppUrl', 'spreadsheetId', 'spreadsheetUrl', 'spreadsheetName',
+          'lastSyncedAt', 'lastStatus', 'totalSynced', 'updatedAt'
+        ]);
+      allow delete: if isValidId(configId) && isTeacher();
+    }
+
+    // Compact Material Analysis Jobs (Teacher only - stores progress, completed text results & manual entries; zero raw binaries)
+    match /materialAnalysisJobs/{jobId} {
+      allow get: if isValidId(jobId) && isTeacher();
+      allow list: if isTeacherForList();
+      allow create: if isValidId(jobId)
+        && isTeacher()
+        && isValidMaterialAnalysisJob(incoming(), jobId)
+        && incoming().ownerUid == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(jobId)
+        && isTeacher()
+        && isValidMaterialAnalysisJob(incoming(), jobId)
+        && incoming().ownerUid == existing().ownerUid
+        && incoming().id == existing().id
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'grade', 'lessonTitle', 'schoolYear', 'sourceType', 'contentHash',
+          'extractionMethod', 'totalPages', 'isScannedPdf', 'ocrPages',
+          'status', 'failedStage', 'lastError', 'lastErrorStatus', 'lastErrorRetryable',
+          'quotaKind', 'retrySource', 'quotaMetric', 'retryAfterMs', 'nextRetryAt', 'pausedReason',
+          'chunksCompleted', 'chunksTotal', 'missingChunkLabels', 'hasManualEntries', 'manualChunkCount',
+          'chunks', 'warnings', 'materialId', 'extractionDurationMs', 'totalDurationMs', 'updatedAt'
+        ]);
+      allow delete: if isValidId(jobId) && isTeacher();
+    }
+
+    // Teacher-only sharded Question Bank entries (reusable for zero-AI game/worksheet building)
+    match /questionBank/{entryId} {
+      allow get: if isValidId(entryId) && isTeacher();
+      allow list: if isTeacherForList();
+      allow create: if isValidId(entryId)
+        && isTeacher()
+        && isValidQuestionBankShard(incoming(), entryId)
+        && incoming().ownerUid == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(entryId)
+        && isTeacher()
+        && isValidQuestionBankShard(incoming(), entryId)
+        && incoming().ownerUid == existing().ownerUid
+        && incoming().id == existing().id
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'bankKey', 'shardIndex', 'grade', 'lessonTitle', 'sourceMaterialId',
+          'analysisVersion', 'difficulty', 'includeExtensionQuestions', 'bucket', 'items', 'updatedAt'
+        ]);
+      allow delete: if isValidId(entryId) && isTeacher();
+    }
+  }
+}

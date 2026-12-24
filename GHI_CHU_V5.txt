@@ -1,0 +1,16 @@
+TRỢ LÝ GIÁO VIÊN TIN HỌC TIỂU HỌC — BẢN V5.2 (23-12-2026)
+Bản mã nguồn sửa từ V4, đã lưu trên Google AI Studio; không phải bản sao lưu trực tiếp Firestore.
+Đã sửa: tính tiến độ cả Đúng/Sai; chi tiết đáp án và giải thích; trình chỉnh sửa nối cột;
+năm học tính từ ngày tạo (tháng 9, giờ Việt Nam); bảo toàn trạng thái duyệt sau sửa;
+không ghi khi đọc dữ liệu cloud cũ thất bại; đọc bài nộp theo phiếu thuộc chủ sở hữu;
+báo rõ lỗi tải dữ liệu; khôi phục thứ tự câu hỏi từ phiếu gốc hoặc vị trí đã lưu.
+Kiểm thử logic độc lập: 19/19 đạt, Node, không gọi Gemini/Firestore/Sheets.
+Chạy: node --test tests/regression-v5.mjs
+data/database.json và firestore.rules: SHA-256 giống hệt V4.
+Đã kiểm thử trên Preview AI Studio: 14 tài liệu, 103 mục ngân hàng và bài nộp cũ đọc được;
+khôi phục 8 bản ghi nộp của khối 4 và 5; bản kiểm thử 5/10, đúng câu 1/3/5, sai câu 2/4/6;
+hiện câu hỏi, lựa chọn học sinh, đáp án, lý giải từ tài liệu và hướng dẫn sửa.
+Kiểm tra trường Nối cột và năm học 2026–2027 trong Preview; không giao bài chính thức.
+Chưa chạy full npm build/lint tại máy kiểm thử vì không có gói npm offline; chưa xác minh
+đồng bộ Google Sheets và chưa triển khai Vercel. Cần kiểm thử lại học sinh làm/nộp đầu-cuối
+và Vercel trước khi chia sẻ cho học sinh. Không nhập đè data/database.json lên Firestore.

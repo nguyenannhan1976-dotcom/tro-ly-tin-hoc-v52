@@ -1,0 +1,320 @@
+{
+  "entities": {
+    "Admin": {
+      "title": "Admin",
+      "description": "Authorized teacher/administrator account record",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 200 },
+        "displayName": { "type": "string", "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "createdAt"]
+    },
+    "ShareCode": {
+      "title": "ShareCode",
+      "description": "Public short code mapping (e.g. TH-305 or PIN-123) to worksheet or game document ID",
+      "type": "object",
+      "properties": {
+        "shareCode": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "targetType": { "type": "string", "enum": ["worksheet", "game"] },
+        "targetId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["shareCode", "targetType", "targetId", "ownerUid", "createdAt"]
+    },
+    "Worksheet": {
+      "title": "Worksheet",
+      "description": "Published or teacher-saved interactive A4 worksheet",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "shareCode": { "type": "string", "maxLength": 64 },
+        "schoolName": { "type": "string", "maxLength": 300 },
+        "grade": { "type": "string", "enum": ["Lớp 3", "Lớp 4", "Lớp 5"] },
+        "lessonTitle": { "type": "string", "maxLength": 300 },
+        "studentType": { "type": "string", "maxLength": 100 },
+        "exercises": { "type": "array" },
+        "bonusStarChallenge": { "type": "string", "maxLength": 1000 },
+        "sourceMaterialId": { "type": "string", "maxLength": 128 },
+        "sourceMaterialName": { "type": "string", "maxLength": 300 },
+        "analysisVersion": { "type": "string", "maxLength": 128 },
+        "isApprovedByTeacher": { "type": "boolean" },
+        "isPublished": { "type": "boolean" },
+        "publishedAt": { "type": "string", "maxLength": 64 },
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "createdAtIso": { "type": "string", "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "schoolName", "grade", "lessonTitle", "studentType", "exercises", "ownerUid", "createdAt", "updatedAt"]
+    },
+    "WorksheetSubmission": {
+      "title": "WorksheetSubmission",
+      "description": "Student interactive worksheet submission and evaluation record",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "worksheetId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "worksheetShareCode": { "type": "string", "maxLength": 64 },
+        "lessonTitle": { "type": "string", "maxLength": 300 },
+        "grade": { "type": "string", "enum": ["Lớp 3", "Lớp 4", "Lớp 5"] },
+        "studentName": { "type": "string", "minLength": 1, "maxLength": 150 },
+        "className": { "type": "string", "minLength": 1, "maxLength": 50 },
+        "computerNumber": { "type": "string", "maxLength": 50 },
+        "submittedAt": { "type": "string", "maxLength": 64 },
+        "answers": { "type": "object" },
+        "exerciseScores": { "type": "object" },
+        "detailedResults": { "type": "object" },
+        "bonusAnswer": { "type": "string", "maxLength": 2000 },
+        "score": { "type": "number" },
+        "provisionalScore": { "type": "number" },
+        "autoGradedScore": { "type": "number" },
+        "manualPendingCount": { "type": "number" },
+        "officialScore": { "type": "number" },
+        "stars": { "type": "number" },
+        "teacherComment": { "type": "string", "maxLength": 2000 },
+        "status": { "type": "string", "enum": ["Chờ chấm", "Chờ chấm thực hành", "Đã đánh giá"] },
+        "timeSpentSeconds": { "type": "number" },
+        "version": { "type": "string", "maxLength": 128 },
+        "correctCount": { "type": "number" },
+        "incorrectCount": { "type": "number" },
+        "partialCount": { "type": "number" },
+        "unansweredCount": { "type": "number" },
+        "studentKey": { "type": "string", "maxLength": 200 },
+        "questionSnapshots": { "type": "object" },
+        "questionNotes": { "type": "object" },
+        "remediationCompleted": { "type": "boolean" },
+        "remediationAt": { "type": "string", "maxLength": 64 },
+        "teacherReviewedAt": { "type": "string", "maxLength": 64 },
+        "rawAnswers": { "type": "object" },
+        "idempotencyKey": { "type": "string", "maxLength": 128 },
+        "verifiedByServer": { "type": "boolean" },
+        "sheetsSyncStatus": { "type": "string", "enum": ["pending", "synced", "error"] },
+        "sheetsSyncedAt": { "type": "string", "maxLength": 64 },
+        "sheetsSyncError": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "worksheetId", "lessonTitle", "grade", "studentName", "className", "submittedAt", "answers", "status", "createdAt"]
+    },
+    "Game": {
+      "title": "Game",
+      "description": "Published or teacher-saved interactive classroom game",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "shareCode": { "type": "string", "maxLength": 64 },
+        "title": { "type": "string", "maxLength": 300 },
+        "grade": { "type": "string", "enum": ["Lớp 3", "Lớp 4", "Lớp 5"] },
+        "lessonTitle": { "type": "string", "maxLength": 300 },
+        "gameType": { "type": "string", "maxLength": 64 },
+        "difficulty": { "type": "string", "maxLength": 64 },
+        "questions": { "type": "array" },
+        "memoryPairs": { "type": "array" },
+        "timePerQuestionSeconds": { "type": "number" },
+        "isPublished": { "type": "boolean" },
+        "publishedAt": { "type": "string", "maxLength": 64 },
+        "sourceMaterialId": { "type": "string", "maxLength": 128 },
+        "analysisVersion": { "type": "string", "maxLength": 128 },
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "createdAtIso": { "type": "string", "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "title", "grade", "lessonTitle", "gameType", "questions", "ownerUid", "createdAt", "updatedAt"]
+    },
+    "GameSession": {
+      "title": "GameSession",
+      "description": "Student interactive game play session and leaderboard score",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "gameId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "gameTitle": { "type": "string", "maxLength": 300 },
+        "grade": { "type": "string", "enum": ["Lớp 3", "Lớp 4", "Lớp 5"] },
+        "lessonTitle": { "type": "string", "maxLength": 300 },
+        "gameType": { "type": "string", "maxLength": 64 },
+        "studentName": { "type": "string", "minLength": 1, "maxLength": 150 },
+        "className": { "type": "string", "minLength": 1, "maxLength": 50 },
+        "computerNumber": { "type": "string", "maxLength": 50 },
+        "avatar": { "type": "string", "maxLength": 32 },
+        "score": { "type": "number" },
+        "correctCount": { "type": "number" },
+        "totalQuestions": { "type": "number" },
+        "totalMoves": { "type": "number" },
+        "timeSpentSeconds": { "type": "number" },
+        "maxStreak": { "type": "number" },
+        "answers": { "type": "array" },
+        "playedAt": { "type": "string", "maxLength": 64 },
+        "version": { "type": "string", "maxLength": 128 },
+        "incorrectCount": { "type": "number" },
+        "partialCount": { "type": "number" },
+        "unansweredCount": { "type": "number" },
+        "studentKey": { "type": "string", "maxLength": 200 },
+        "questionSnapshots": { "type": "object" },
+        "teacherComment": { "type": "string", "maxLength": 2000 },
+        "questionNotes": { "type": "object" },
+        "remediationCompleted": { "type": "boolean" },
+        "remediationAt": { "type": "string", "maxLength": 64 },
+        "teacherReviewedAt": { "type": "string", "maxLength": 64 },
+        "idempotencyKey": { "type": "string", "maxLength": 128 },
+        "verifiedByServer": { "type": "boolean" },
+        "sheetsSyncStatus": { "type": "string", "enum": ["pending", "synced", "error"] },
+        "sheetsSyncedAt": { "type": "string", "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "gameId", "grade", "lessonTitle", "studentName", "className", "score", "correctCount", "totalQuestions", "playedAt", "createdAt"]
+    },
+    "LessonMaterial": {
+      "title": "LessonMaterial",
+      "description": "Teacher-curated lesson source material and 4-frame pedagogical analysis",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "grade": { "type": "string", "enum": ["Lớp 3", "Lớp 4", "Lớp 5"] },
+        "lessonTitle": { "type": "string", "maxLength": 300 },
+        "schoolYear": { "type": "string", "maxLength": 64 },
+        "bookSeries": { "type": "string", "maxLength": 120 },
+        "documentVersion": { "type": "string", "maxLength": 64 },
+        "tags": { "type": "array" },
+        "sourceType": { "type": "string", "enum": ["existing", "upload", "manual"] },
+        "manualText": { "type": "string", "maxLength": 50000 },
+        "files": { "type": "array" },
+        "analysis": { "type": "object" },
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "grade", "lessonTitle", "sourceType", "ownerUid", "createdAt", "updatedAt"]
+    },
+    "SheetsConfig": {
+      "title": "SheetsConfig",
+      "description": "Teacher Google Sheets synchronization configuration",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "webAppUrl": { "type": "string", "maxLength": 1000 },
+        "spreadsheetId": { "type": "string", "maxLength": 200 },
+        "spreadsheetUrl": { "type": "string", "maxLength": 1000 },
+        "spreadsheetName": { "type": "string", "maxLength": 300 },
+        "lastSyncedAt": { "type": "string", "maxLength": 64 },
+        "lastStatus": { "type": "string", "maxLength": 64 },
+        "totalSynced": { "type": "number" },
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerUid", "updatedAt"]
+    },
+    "MaterialAnalysisJob": {
+      "title": "MaterialAnalysisJob",
+      "description": "Compact chunked material analysis job progress, completed chunk text results, and teacher manual entries (zero raw PDF/image binaries)",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "grade": { "type": "string", "enum": ["Lớp 3", "Lớp 4", "Lớp 5"] },
+        "lessonTitle": { "type": "string", "maxLength": 300 },
+        "schoolYear": { "type": "string", "maxLength": 64 },
+        "sourceType": { "type": "string", "enum": ["upload", "manual"] },
+        "contentHash": { "type": "string", "maxLength": 128 },
+        "extractionMethod": { "type": "string", "maxLength": 64 },
+        "totalPages": { "type": "number" },
+        "isScannedPdf": { "type": "boolean" },
+        "ocrPages": { "type": "array" },
+        "status": { "type": "string", "enum": ["pending", "running", "paused_error", "paused_service", "completed", "cancelled"] },
+        "failedStage": { "type": "string", "maxLength": 64 },
+        "lastError": { "type": "string", "maxLength": 2000 },
+        "lastErrorStatus": { "type": "number" },
+        "lastErrorRetryable": { "type": "boolean" },
+        "quotaKind": { "type": "string", "maxLength": 64 },
+        "retrySource": { "type": "string", "maxLength": 64 },
+        "quotaMetric": { "type": "string", "maxLength": 300 },
+        "retryAfterMs": { "type": "number" },
+        "nextRetryAt": { "type": "string", "maxLength": 64 },
+        "pausedReason": { "type": "string", "maxLength": 64 },
+        "chunksCompleted": { "type": "number" },
+        "chunksTotal": { "type": "number" },
+        "missingChunkLabels": { "type": "array" },
+        "hasManualEntries": { "type": "boolean" },
+        "manualChunkCount": { "type": "number" },
+        "chunks": { "type": "array" },
+        "warnings": { "type": "array" },
+        "materialId": { "type": "string", "maxLength": 128 },
+        "extractionDurationMs": { "type": "number" },
+        "totalDurationMs": { "type": "number" },
+        "createdAtIso": { "type": "string", "maxLength": 64 },
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "grade", "lessonTitle", "sourceType", "status", "chunksCompleted", "chunksTotal", "chunks", "ownerUid", "createdAt", "updatedAt"]
+    },
+    "QuestionBankShard": {
+      "title": "QuestionBankShard",
+      "description": "Sharded teacher-only reusable question bank entry (up to 100 items per shard document for unlimited scale within Firestore 1MiB doc limit)",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "bankKey": { "type": "string", "maxLength": 500 },
+        "shardIndex": { "type": "number" },
+        "grade": { "type": "string", "enum": ["Lớp 3", "Lớp 4", "Lớp 5"] },
+        "lessonTitle": { "type": "string", "maxLength": 300 },
+        "sourceMaterialId": { "type": "string", "maxLength": 128 },
+        "analysisVersion": { "type": "string", "maxLength": 128 },
+        "difficulty": { "type": "string", "maxLength": 64 },
+        "includeExtensionQuestions": { "type": "boolean" },
+        "bucket": { "type": "string", "enum": ["questions", "memoryPairs", "matchingPairs", "sequenceItems", "crosswordItems", "worksheetExercises"] },
+        "items": { "type": "array" },
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "bankKey", "shardIndex", "grade", "lessonTitle", "bucket", "items", "ownerUid", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/Admin" },
+      "description": "Authorized teacher UIDs and emails"
+    },
+    "/shareCodes/{shareCode}": {
+      "schema": { "$ref": "#/entities/ShareCode" },
+      "description": "Maps short worksheet/game codes (TH-xxx, PIN-xxx) to target document IDs"
+    },
+    "/worksheets/{worksheetId}": {
+      "schema": { "$ref": "#/entities/Worksheet" },
+      "description": "Worksheets published by verified teachers"
+    },
+    "/worksheets/{worksheetId}/submissions/{submissionId}": {
+      "schema": { "$ref": "#/entities/WorksheetSubmission" },
+      "description": "Student worksheet submissions linked to parent worksheet"
+    },
+    "/games/{gameId}": {
+      "schema": { "$ref": "#/entities/Game" },
+      "description": "Interactive games published by verified teachers"
+    },
+    "/games/{gameId}/sessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/GameSession" },
+      "description": "Student game sessions linked to parent game"
+    },
+    "/materials/{materialId}": {
+      "schema": { "$ref": "#/entities/LessonMaterial" },
+      "description": "Verified teacher lesson source materials and 4-frame analyses"
+    },
+    "/sheetsConfigs/{configId}": {
+      "schema": { "$ref": "#/entities/SheetsConfig" },
+      "description": "Teacher-only Google Sheets Apps Script sync settings"
+    },
+    "/materialAnalysisJobs/{jobId}": {
+      "schema": { "$ref": "#/entities/MaterialAnalysisJob" },
+      "description": "Teacher-only compact material analysis job recovery records (no raw PDF/image base64)"
+    },
+    "/questionBank/{entryId}": {
+      "schema": { "$ref": "#/entities/QuestionBankShard" },
+      "description": "Teacher-only sharded reusable question bank entries for zero-AI game and worksheet generation"
+    }
+  }
+}

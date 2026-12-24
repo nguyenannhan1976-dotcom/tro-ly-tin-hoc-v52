@@ -1,0 +1,1284 @@
+{
+  "worksheets": {
+    "ws-mat-1794151199894": {
+      "id": "ws-mat-1794151199894",
+      "sourceMaterialId": "mat-1794151058245",
+      "schoolName": "Trường Tiểu học Lạc Long Quân",
+      "grade": "Lớp 3",
+      "lessonTitle": "Bài 1. Thông tin và quyết định",
+      "studentType": "Phiếu thực hành",
+      "bonusStarChallenge": "⭐ Thử thách sao vàng: Em hãy chia sẻ với bạn bên cạnh 1 điều thú vị nhất trong bài học \"Bài 1. Thông tin và quyết định\"!",
+      "exercises": [
+        {
+          "id": "ex-1",
+          "type": "multiple_choice",
+          "title": "Bài 1: Nhận biết kiến thức trọng tâm bài học",
+          "instruction": "Em hãy khoanh tròn vào chữ cái (A, B, C hoặc D) trước câu trả lời đúng nhất:",
+          "content": "Trong bài học \"Bài 1. Thông tin và quyết định\", nội dung nào sau đây là thao tác ĐÚNG và an toàn nhất?",
+          "options": [
+            "A. Ngồi thẳng lưng, mắt cách màn hình 50 - 80cm và thao tác nhẹ nhàng",
+            "B. Cúi sát mắt cách màn hình 10cm để nhìn cho rõ",
+            "C. Đập mạnh tay lên bàn phím khi máy tính chạy chậm",
+            "D. Tự ý rút dây nguồn khi máy tính đang hoạt động"
+          ],
+          "correctOption": "A",
+          "teacherAnswerKey": "Đáp án A. Ngồi đúng tư thế và thao tác nhẹ nhàng giúp bảo vệ thị lực và giữ máy tính bền đẹp.",
+          "sourceCitation": "Tài liệu bài học Tin học Lớp 3 - Mục Khám phá",
+          "cognitiveLevel": "Nhận biết",
+          "learningOutcomeLink": "Nhận biết quy tắc thao tác chuẩn mực",
+          "answerAreaLines": 2
+        },
+        {
+          "id": "ex-2",
+          "type": "matching",
+          "title": "Bài 2: Ghép nối kiến thức tương ứng",
+          "instruction": "Em hãy nối nội dung ở Cột A với chức năng / hành động phù hợp nhất ở Cột B:",
+          "content": "Nối từng khái niệm với ý nghĩa chuẩn xác.",
+          "matchingPairs": [
+            [
+              "1. Bàn phím máy tính",
+              "a. Dùng để nhập chữ, số và các ký hiệu"
+            ],
+            [
+              "2. Chuột máy tính",
+              "b. Dùng để điều khiển con trỏ và ra lệnh nhanh"
+            ],
+            [
+              "3. Màn hình máy tính",
+              "c. Hiển thị kết quả làm việc trực quan"
+            ]
+          ],
+          "teacherAnswerKey": "Đáp án chuẩn: 1 - a, 2 - b, 3 - c.",
+          "sourceCitation": "Tài liệu bài học Tin học Lớp 3 - Mục Luyện tập",
+          "cognitiveLevel": "Thông hiểu",
+          "learningOutcomeLink": "Hiểu rõ chức năng các bộ phận",
+          "answerAreaLines": 3
+        },
+        {
+          "id": "ex-3",
+          "type": "practice_task",
+          "title": "Bài 3: Thực hành và vận dụng trên máy tính",
+          "instruction": "Em hãy thực hiện các bước thao tác sau trên máy vi tính phòng thực hành:",
+          "content": "Khởi động máy tính đúng cách ➔ Thực hiện thao tác trong bài \"Bài 1. Thông tin và quyết định\" ➔ Lưu sản phẩm với tên của em và báo cáo Thầy/Cô.",
+          "practiceSteps": [
+            "Bước 1: Bật công tắc màn hình và thân máy.",
+            "Bước 2: Mở phần mềm thực hành theo hướng dẫn.",
+            "Bước 3: Nhấn tổ hợp phím Ctrl + S để lưu lại kết quả bài làm."
+          ],
+          "teacherAnswerKey": "Học sinh thực hiện đủ 3 bước, thao tác gọn gàng, lưu bài đúng vị trí được đánh giá 10 điểm (3 sao).",
+          "sourceCitation": "Tài liệu bài học Tin học Lớp 3 - Mục Vận dụng",
+          "cognitiveLevel": "Vận dụng",
+          "learningOutcomeLink": "Thực hành thao tác an toàn và lưu sản phẩm",
+          "answerAreaLines": 4
+        }
+      ],
+      "createdAt": "2026-11-08T15:19:59.894Z"
+    },
+    "ws-1794329918114": {
+      "id": "ws-1794329918114",
+      "shareCode": "TH-940",
+      "schoolName": "TRƯỜNG TIỂU HỌC LẠC LONG QUÂN",
+      "grade": "Lớp 5",
+      "lessonTitle": "Bài 11. Cấu trúc lặp",
+      "studentType": "Phiếu thực hành",
+      "exercises": [
+        {
+          "id": "ex-multiple_choice-1794329918114-1",
+          "type": "multiple_choice",
+          "title": "Câu 1: Trắc nghiệm chọn phương án đúng",
+          "instruction": "Khoanh tròn vào chữ cái đứng trước câu trả lời đúng nhất:",
+          "questionText": "Khi muốn chú mèo Scratch vẽ một hình vuông gồm 4 cạnh bằng nhau, khối lệnh lặp nào là lựa chọn tối ưu nhất?",
+          "content": "Khi muốn chú mèo Scratch vẽ một hình vuông gồm 4 cạnh bằng nhau, khối lệnh lặp nào là lựa chọn tối ưu nhất?\n\nA. Khối lệnh \"lặp lại [4] lần\"\nB. Khối lệnh \"liên tục\"\nC. Khối lệnh \"nếu - thì\"\nD. Khối lệnh \"đợi 10 giây\"",
+          "options": [
+            "A. Khối lệnh \"lặp lại [4] lần\"",
+            "B. Khối lệnh \"liên tục\"",
+            "C. Khối lệnh \"nếu - thì\"",
+            "D. Khối lệnh \"đợi 10 giây\""
+          ],
+          "correctOption": "A",
+          "answerAreaLines": 2,
+          "teacherAnswerKey": "Đáp án A: Hình vuông có 4 cạnh bằng nhau, nên dùng vòng lặp đúng 4 lần (di chuyển -> xoay 90 độ).",
+          "cognitiveLevel": "Nhận biết",
+          "sourceCitation": "SGK Tin học Lớp 5 - Bài \"Cấu trúc lặp\", Mục Khám phá 1",
+          "learningOutcomeLink": "Nhận diện đúng kiến thức trọng tâm của bài \"Cấu trúc lặp\"",
+          "isValid": true,
+          "isApproved": true,
+          "scoreValue": 1,
+          "validationErrors": []
+        },
+        {
+          "id": "ex-multiple_choice-1794329918151-2",
+          "type": "multiple_choice",
+          "title": "Câu 2: Trắc nghiệm chọn phương án đúng",
+          "instruction": "Khoanh tròn vào chữ cái đứng trước câu trả lời đúng nhất:",
+          "questionText": "Khi muốn chú mèo Scratch vẽ một hình vuông gồm 4 cạnh bằng nhau, khối lệnh lặp nào là lựa chọn tối ưu nhất?",
+          "content": "Khi muốn chú mèo Scratch vẽ một hình vuông gồm 4 cạnh bằng nhau, khối lệnh lặp nào là lựa chọn tối ưu nhất?\n\nA. Khối lệnh \"lặp lại [4] lần\"\nB. Khối lệnh \"liên tục\"\nC. Khối lệnh \"nếu - thì\"\nD. Khối lệnh \"đợi 10 giây\"",
+          "options": [
+            "A. Khối lệnh \"lặp lại [4] lần\"",
+            "B. Khối lệnh \"liên tục\"",
+            "C. Khối lệnh \"nếu - thì\"",
+            "D. Khối lệnh \"đợi 10 giây\""
+          ],
+          "correctOption": "A",
+          "answerAreaLines": 2,
+          "teacherAnswerKey": "Đáp án A: Hình vuông có 4 cạnh bằng nhau, nên dùng vòng lặp đúng 4 lần (di chuyển -> xoay 90 độ).",
+          "cognitiveLevel": "Nhận biết",
+          "sourceCitation": "SGK Tin học Lớp 5 - Bài \"Cấu trúc lặp\", Mục Khám phá 1",
+          "learningOutcomeLink": "Nhận diện đúng kiến thức trọng tâm của bài \"Cấu trúc lặp\"",
+          "isValid": true,
+          "isApproved": true,
+          "scoreValue": 1,
+          "validationErrors": []
+        },
+        {
+          "id": "ex-multiple_choice-1794329918188-3",
+          "type": "multiple_choice",
+          "title": "Câu 3: Trắc nghiệm chọn phương án đúng",
+          "instruction": "Khoanh tròn vào chữ cái đứng trước câu trả lời đúng nhất:",
+          "questionText": "Khi muốn chú mèo Scratch vẽ một hình vuông gồm 4 cạnh bằng nhau, khối lệnh lặp nào là lựa chọn tối ưu nhất?",
+          "content": "Khi muốn chú mèo Scratch vẽ một hình vuông gồm 4 cạnh bằng nhau, khối lệnh lặp nào là lựa chọn tối ưu nhất?\n\nA. Khối lệnh \"lặp lại [4] lần\"\nB. Khối lệnh \"liên tục\"\nC. Khối lệnh \"nếu - thì\"\nD. Khối lệnh \"đợi 10 giây\"",
+          "options": [
+            "A. Khối lệnh \"lặp lại [4] lần\"",
+            "B. Khối lệnh \"liên tục\"",
+            "C. Khối lệnh \"nếu - thì\"",
+            "D. Khối lệnh \"đợi 10 giây\""
+          ],
+          "correctOption": "A",
+          "answerAreaLines": 2,
+          "teacherAnswerKey": "Đáp án A: Hình vuông có 4 cạnh bằng nhau, nên dùng vòng lặp đúng 4 lần (di chuyển -> xoay 90 độ).",
+          "cognitiveLevel": "Nhận biết",
+          "sourceCitation": "SGK Tin học Lớp 5 - Bài \"Cấu trúc lặp\", Mục Khám phá 1",
+          "learningOutcomeLink": "Nhận diện đúng kiến thức trọng tâm của bài \"Cấu trúc lặp\"",
+          "isValid": true,
+          "isApproved": true,
+          "scoreValue": 1,
+          "validationErrors": []
+        },
+        {
+          "id": "ex-multiple_choice-1794329918225-4",
+          "type": "multiple_choice",
+          "title": "Câu 4: Trắc nghiệm chọn phương án đúng",
+          "instruction": "Khoanh tròn vào chữ cái đứng trước câu trả lời đúng nhất:",
+          "questionText": "Khi muốn chú mèo Scratch vẽ một hình vuông gồm 4 cạnh bằng nhau, khối lệnh lặp nào là lựa chọn tối ưu nhất?",
+          "content": "Khi muốn chú mèo Scratch vẽ một hình vuông gồm 4 cạnh bằng nhau, khối lệnh lặp nào là lựa chọn tối ưu nhất?\n\nA. Khối lệnh \"lặp lại [4] lần\"\nB. Khối lệnh \"liên tục\"\nC. Khối lệnh \"nếu - thì\"\nD. Khối lệnh \"đợi 10 giây\"",
+          "options": [
+            "A. Khối lệnh \"lặp lại [4] lần\"",
+            "B. Khối lệnh \"liên tục\"",
+            "C. Khối lệnh \"nếu - thì\"",
+            "D. Khối lệnh \"đợi 10 giây\""
+          ],
+          "correctOption": "A",
+          "answerAreaLines": 2,
+          "teacherAnswerKey": "Đáp án A: Hình vuông có 4 cạnh bằng nhau, nên dùng vòng lặp đúng 4 lần (di chuyển -> xoay 90 độ).",
+          "cognitiveLevel": "Nhận biết",
+          "sourceCitation": "SGK Tin học Lớp 5 - Bài \"Cấu trúc lặp\", Mục Khám phá 1",
+          "learningOutcomeLink": "Nhận diện đúng kiến thức trọng tâm của bài \"Cấu trúc lặp\"",
+          "isValid": true,
+          "isApproved": true,
+          "scoreValue": 1,
+          "validationErrors": []
+        },
+        {
+          "id": "ex-true_false-1794329918262-5",
+          "type": "true_false",
+          "title": "Câu 5: Xác định nhận định Đúng / Sai (Đ/S)",
+          "instruction": "Đọc kỹ nhận định dưới đây và chọn Đúng (Đ) hoặc Sai (S):",
+          "questionText": "Ngồi thẳng lưng, mắt cách màn hình từ 50 - 80cm giúp bảo vệ mắt và cột sống khi sử dụng máy tính.",
+          "content": "[   ]  Ngồi thẳng lưng, mắt cách màn hình từ 50 - 80cm giúp bảo vệ mắt và cột sống khi sử dụng máy tính.",
+          "isTrueStatement": true,
+          "answerAreaLines": 1,
+          "teacherAnswerKey": "Đáp án: ĐÚNG (Đ). Đây là nhận định chính xác theo chuẩn GDPT 2018.",
+          "cognitiveLevel": "Thông hiểu",
+          "sourceCitation": "SGK Tin học Lớp 5 - Bài \"Cấu trúc lặp\", Mục Khám phá 2 & Luyện tập",
+          "learningOutcomeLink": "Đánh giá tính đúng/sai của nhận định về \"Cấu trúc lặp\"",
+          "isValid": true,
+          "isApproved": true,
+          "scoreValue": 1,
+          "validationErrors": []
+        },
+        {
+          "id": "ex-true_false-1794329918299-6",
+          "type": "true_false",
+          "title": "Câu 6: Xác định nhận định Đúng / Sai (Đ/S)",
+          "instruction": "Đọc kỹ nhận định dưới đây và chọn Đúng (Đ) hoặc Sai (S):",
+          "questionText": "Có thể dùng tay ướt để chạm vào các cổng kết nối phía sau thân máy tính.",
+          "content": "[   ]  Có thể dùng tay ướt để chạm vào các cổng kết nối phía sau thân máy tính.",
+          "isTrueStatement": false,
+          "answerAreaLines": 1,
+          "teacherAnswerKey": "Đáp án: SAI (S). Nhận định này không đúng quy định hoặc trái với nguyên lý tin học.",
+          "cognitiveLevel": "Thông hiểu",
+          "sourceCitation": "SGK Tin học Lớp 5 - Bài \"Cấu trúc lặp\", Mục Khám phá 2 & Luyện tập",
+          "learningOutcomeLink": "Đánh giá tính đúng/sai của nhận định về \"Cấu trúc lặp\"",
+          "isValid": true,
+          "isApproved": true,
+          "scoreValue": 1,
+          "validationErrors": []
+        },
+        {
+          "id": "ex-matching-1794329918336-7",
+          "type": "matching",
+          "title": "Câu 7: Nối cột kiến thức tương ứng",
+          "instruction": "Nối nội dung ở Cột A với nội dung tương ứng ở Cột B:",
+          "questionText": "Nối khái niệm, đối tượng ở Cột A với chức năng, ý nghĩa tương ứng ở Cột B:",
+          "content": "1. Khối lệnh \"lặp lại [10] lần\" (repeat 10)   ----->   [ a) Thực hiện các lệnh bên trong đúng số lần đã chỉ định ]\n2. Khối lệnh \"liên tục\" (forever)   ----->   [ b) Lặp đi lặp lại các lệnh bên trong mãi mãi không dừng ]\n3. Khối lệnh \"đợi [1] giây\" (wait 1 secs)   ----->   [ c) Tạm dừng một khoảng thời gian trước khi chạy lệnh tiếp ]\n4. Khối lệnh \"dừng lại [tất cả]\" (stop all)   ----->   [ d) Dừng toàn bộ chương trình đang chạy trên sân khấu ]",
+          "matchingPairs": [
+            [
+              "1. Khối lệnh \"lặp lại [10] lần\" (repeat 10)",
+              "a) Thực hiện các lệnh bên trong đúng số lần đã chỉ định"
+            ],
+            [
+              "2. Khối lệnh \"liên tục\" (forever)",
+              "b) Lặp đi lặp lại các lệnh bên trong mãi mãi không dừng"
+            ],
+            [
+              "3. Khối lệnh \"đợi [1] giây\" (wait 1 secs)",
+              "c) Tạm dừng một khoảng thời gian trước khi chạy lệnh tiếp"
+            ],
+            [
+              "4. Khối lệnh \"dừng lại [tất cả]\" (stop all)",
+              "d) Dừng toàn bộ chương trình đang chạy trên sân khấu"
+            ]
+          ],
+          "columnALabel": "Cột A (Khái niệm / Mục tiêu)",
+          "columnBLabel": "Cột B (Ý nghĩa / Mô tả)",
+          "answerAreaLines": 3,
+          "teacherAnswerKey": "Đáp án nối: 1 - a | 2 - b | 3 - c | 4 - d (Đúng mỗi cặp đạt 0.5 điểm).",
+          "cognitiveLevel": "Thông hiểu",
+          "sourceCitation": "SGK Tin học Lớp 5 - Bài \"Cấu trúc lặp\", Mục Khám phá 2 & Luyện tập",
+          "learningOutcomeLink": "Liên kết chính xác các mối quan hệ kiến thức của \"Cấu trúc lặp\"",
+          "isValid": true,
+          "scoreValue": 1,
+          "validationErrors": [],
+          "isApproved": true
+        },
+        {
+          "id": "ex-matching-1794329918373-8",
+          "type": "matching",
+          "title": "Câu 8: Nối cột kiến thức tương ứng",
+          "instruction": "Nối nội dung ở Cột A với nội dung tương ứng ở Cột B:",
+          "questionText": "Nối khái niệm, đối tượng ở Cột A với chức năng, ý nghĩa tương ứng ở Cột B:",
+          "content": "1. Khối lệnh \"lặp lại [10] lần\" (repeat 10)   ----->   [ a) Thực hiện các lệnh bên trong đúng số lần đã chỉ định ]\n2. Khối lệnh \"liên tục\" (forever)   ----->   [ b) Lặp đi lặp lại các lệnh bên trong mãi mãi không dừng ]\n3. Khối lệnh \"đợi [1] giây\" (wait 1 secs)   ----->   [ c) Tạm dừng một khoảng thời gian trước khi chạy lệnh tiếp ]\n4. Khối lệnh \"dừng lại [tất cả]\" (stop all)   ----->   [ d) Dừng toàn bộ chương trình đang chạy trên sân khấu ]",
+          "matchingPairs": [
+            [
+              "1. Khối lệnh \"lặp lại [10] lần\" (repeat 10)",
+              "a) Thực hiện các lệnh bên trong đúng số lần đã chỉ định"
+            ],
+            [
+              "2. Khối lệnh \"liên tục\" (forever)",
+              "b) Lặp đi lặp lại các lệnh bên trong mãi mãi không dừng"
+            ],
+            [
+              "3. Khối lệnh \"đợi [1] giây\" (wait 1 secs)",
+              "c) Tạm dừng một khoảng thời gian trước khi chạy lệnh tiếp"
+            ],
+            [
+              "4. Khối lệnh \"dừng lại [tất cả]\" (stop all)",
+              "d) Dừng toàn bộ chương trình đang chạy trên sân khấu"
+            ]
+          ],
+          "columnALabel": "Cột A (Khái niệm / Mục tiêu)",
+          "columnBLabel": "Cột B (Ý nghĩa / Mô tả)",
+          "answerAreaLines": 3,
+          "teacherAnswerKey": "Đáp án nối: 1 - a | 2 - b | 3 - c | 4 - d (Đúng mỗi cặp đạt 0.5 điểm).",
+          "cognitiveLevel": "Vận dụng",
+          "sourceCitation": "SGK Tin học Lớp 5 - Bài \"Cấu trúc lặp\", Mục Vận dụng",
+          "learningOutcomeLink": "Liên kết chính xác các mối quan hệ kiến thức của \"Cấu trúc lặp\"",
+          "isValid": true,
+          "scoreValue": 1,
+          "validationErrors": [],
+          "isApproved": true
+        },
+        {
+          "id": "ex-short_answer-1794329918410-9",
+          "type": "short_answer",
+          "title": "Câu 9: Trả lời câu hỏi tự luận & Vận dụng",
+          "instruction": "Suy nghĩ và viết câu trả lời ngắn gọn, đầy đủ ý vào phần bên dưới:",
+          "questionText": "Em hãy nêu 2 lợi ích cụ thể nhất mà bài học \"Cấu trúc lặp\" mang lại cho em trong học tập hàng ngày:",
+          "content": "Em hãy nêu 2 lợi ích cụ thể nhất mà bài học \"Cấu trúc lặp\" mang lại cho em trong học tập hàng ngày:",
+          "answerAreaLines": 4,
+          "teacherAnswerKey": "Học sinh nêu được 2 ý đúng: nâng cao kỹ năng sử dụng máy tính, thực hành an toàn và tự tin hơn.",
+          "cognitiveLevel": "Vận dụng",
+          "sourceCitation": "SGK Tin học Lớp 5 - Bài \"Cấu trúc lặp\", Mục Vận dụng",
+          "learningOutcomeLink": "Vận dụng hiểu biết về \"Cấu trúc lặp\" để giải quyết tình huống thực tế",
+          "isValid": true,
+          "scoreValue": 1,
+          "validationErrors": [],
+          "isApproved": true
+        },
+        {
+          "id": "ex-practice_task-1794329918447-10",
+          "type": "practice_task",
+          "title": "Câu 10: Nhiệm vụ thực hành trên máy vi tính",
+          "instruction": "Thực hiện nhiệm vụ thao tác trên máy vi tính theo các bước sau:",
+          "questionText": "Thực hành: Nhiệm vụ máy tính bài \"Cấu trúc lặp\"",
+          "content": "Thực hành: Nhiệm vụ máy tính bài \"Cấu trúc lặp\"\n\nBước 1: Kéo khối lệnh \"Khi bấm vào [Lá cờ xanh]\".\nBước 2: Gắn khối lệnh \"liên tục\" từ nhóm Điều khiển.\nBước 3: Bên trong vòng lặp liên tục, đặt 2 khối: \"di chuyển 10 bước\" và \"nếu tiếp xúc với cạnh, bật lại\".\nBước 4: Nháy lá cờ xanh và quan sát chú mèo chạy qua lại liên tục.",
+          "practiceSteps": [
+            "Bước 1: Kéo khối lệnh \"Khi bấm vào [Lá cờ xanh]\".",
+            "Bước 2: Gắn khối lệnh \"liên tục\" từ nhóm Điều khiển.",
+            "Bước 3: Bên trong vòng lặp liên tục, đặt 2 khối: \"di chuyển 10 bước\" và \"nếu tiếp xúc với cạnh, bật lại\".",
+            "Bước 4: Nháy lá cờ xanh và quan sát chú mèo chạy qua lại liên tục."
+          ],
+          "practiceTaskDetails": {
+            "taskName": "Thực hành: Nhiệm vụ máy tính bài \"Cấu trúc lặp\"",
+            "steps": [
+              "Bước 1: Kéo khối lệnh \"Khi bấm vào [Lá cờ xanh]\".",
+              "Bước 2: Gắn khối lệnh \"liên tục\" từ nhóm Điều khiển.",
+              "Bước 3: Bên trong vòng lặp liên tục, đặt 2 khối: \"di chuyển 10 bước\" và \"nếu tiếp xúc với cạnh, bật lại\".",
+              "Bước 4: Nháy lá cờ xanh và quan sát chú mèo chạy qua lại liên tục."
+            ],
+            "expectedProduct": "Thư mục gốc và các thư mục con được tạo đúng vị trí, đặt tên chuẩn mực, không dấu lỗi.",
+            "rubric": "Tạo đúng thư mục gốc (3đ) + Tạo đủ 3 thư mục con (4đ) + Đặt tên khoa học, thao tác an toàn (3đ) = 10 điểm."
+          },
+          "answerAreaLines": 4,
+          "teacherAnswerKey": "Học sinh hoàn thành tạo cây thư mục trên máy tính theo 4 bước; Thầy/Cô kiểm tra trực tiếp và cho điểm tối đa 10đ.",
+          "cognitiveLevel": "Vận dụng",
+          "sourceCitation": "SGK Tin học Lớp 5 - Bài \"Cấu trúc lặp\", Mục Vận dụng",
+          "learningOutcomeLink": "Thực hành thành thạo thao tác tạo thư mục và tệp theo mô hình cây trong \"Cấu trúc lặp\"",
+          "isValid": true,
+          "isApproved": true,
+          "scoreValue": 1,
+          "validationErrors": []
+        }
+      ],
+      "bonusStarChallenge": "⭐ Thử thách sao vàng: Để chú mèo khi bật lại ở cạnh sân khấu không bị lộn ngược đầu xuống đất, em dùng khối lệnh nào? (set rotation style left-right)!",
+      "formatDistribution": {
+        "multiple_choice": 4,
+        "true_false": 2,
+        "matching": 2,
+        "short_answer": 1,
+        "practice_task": 1,
+        "fill_in_blank": 0,
+        "ordering": 0
+      },
+      "cognitiveDistribution": {
+        "recognition": 4,
+        "understanding": 3,
+        "application": 3
+      },
+      "createdAt": "2026-11-10T16:58:38.114Z"
+    },
+    "TH-940": {
+      "id": "ws-1794329918114",
+      "shareCode": "TH-940",
+      "schoolName": "TRƯỜNG TIỂU HỌC LẠC LONG QUÂN",
+      "grade": "Lớp 5",
+      "lessonTitle": "Bài 11. Cấu trúc lặp",
+      "studentType": "Phiếu thực hành",
+      "exercises": [
+        {
+          "id": "ex-multiple_choice-1794329918114-1",
+          "type": "multiple_choice",
+          "title": "Câu 1: Trắc nghiệm chọn phương án đúng",
+          "instruction": "Khoanh tròn vào chữ cái đứng trước câu trả lời đúng nhất:",
+          "questionText": "Khi muốn chú mèo Scratch vẽ một hình vuông gồm 4 cạnh bằng nhau, khối lệnh lặp nào là lựa chọn tối ưu nhất?",
+          "content": "Khi muốn chú mèo Scratch vẽ một hình vuông gồm 4 cạnh bằng nhau, khối lệnh lặp nào là lựa chọn tối ưu nhất?\n\nA. Khối lệnh \"lặp lại [4] lần\"\nB. Khối lệnh \"liên tục\"\nC. Khối lệnh \"nếu - thì\"\nD. Khối lệnh \"đợi 10 giây\"",
+          "options": [
+            "A. Khối lệnh \"lặp lại [4] lần\"",
+            "B. Khối lệnh \"liên tục\"",
+            "C. Khối lệnh \"nếu - thì\"",
+            "D. Khối lệnh \"đợi 10 giây\""
+          ],
+          "correctOption": "A",
+          "answerAreaLines": 2,
+          "teacherAnswerKey": "Đáp án A: Hình vuông có 4 cạnh bằng nhau, nên dùng vòng lặp đúng 4 lần (di chuyển -> xoay 90 độ).",
+          "cognitiveLevel": "Nhận biết",
+          "sourceCitation": "SGK Tin học Lớp 5 - Bài \"Cấu trúc lặp\", Mục Khám phá 1",
+          "learningOutcomeLink": "Nhận diện đúng kiến thức trọng tâm của bài \"Cấu trúc lặp\"",
+          "isValid": true,
+          "isApproved": true,
+          "scoreValue": 1,
+          "validationErrors": []
+        },
+        {
+          "id": "ex-multiple_choice-1794329918151-2",
+          "type": "multiple_choice",
+          "title": "Câu 2: Trắc nghiệm chọn phương án đúng",
+          "instruction": "Khoanh tròn vào chữ cái đứng trước câu trả lời đúng nhất:",
+          "questionText": "Khi muốn chú mèo Scratch vẽ một hình vuông gồm 4 cạnh bằng nhau, khối lệnh lặp nào là lựa chọn tối ưu nhất?",
+          "content": "Khi muốn chú mèo Scratch vẽ một hình vuông gồm 4 cạnh bằng nhau, khối lệnh lặp nào là lựa chọn tối ưu nhất?\n\nA. Khối lệnh \"lặp lại [4] lần\"\nB. Khối lệnh \"liên tục\"\nC. Khối lệnh \"nếu - thì\"\nD. Khối lệnh \"đợi 10 giây\"",
+          "options": [
+            "A. Khối lệnh \"lặp lại [4] lần\"",
+            "B. Khối lệnh \"liên tục\"",
+            "C. Khối lệnh \"nếu - thì\"",
+            "D. Khối lệnh \"đợi 10 giây\""
+          ],
+          "correctOption": "A",
+          "answerAreaLines": 2,
+          "teacherAnswerKey": "Đáp án A: Hình vuông có 4 cạnh bằng nhau, nên dùng vòng lặp đúng 4 lần (di chuyển -> xoay 90 độ).",
+          "cognitiveLevel": "Nhận biết",
+          "sourceCitation": "SGK Tin học Lớp 5 - Bài \"Cấu trúc lặp\", Mục Khám phá 1",
+          "learningOutcomeLink": "Nhận diện đúng kiến thức trọng tâm của bài \"Cấu trúc lặp\"",
+          "isValid": true,
+          "isApproved": true,
+          "scoreValue": 1,
+          "validationErrors": []
+        },
+        {
+          "id": "ex-multiple_choice-1794329918188-3",
+          "type": "multiple_choice",
+          "title": "Câu 3: Trắc nghiệm chọn phương án đúng",
+          "instruction": "Khoanh tròn vào chữ cái đứng trước câu trả lời đúng nhất:",
+          "questionText": "Khi muốn chú mèo Scratch vẽ một hình vuông gồm 4 cạnh bằng nhau, khối lệnh lặp nào là lựa chọn tối ưu nhất?",
+          "content": "Khi muốn chú mèo Scratch vẽ một hình vuông gồm 4 cạnh bằng nhau, khối lệnh lặp nào là lựa chọn tối ưu nhất?\n\nA. Khối lệnh \"lặp lại [4] lần\"\nB. Khối lệnh \"liên tục\"\nC. Khối lệnh \"nếu - thì\"\nD. Khối lệnh \"đợi 10 giây\"",
+          "options": [
+            "A. Khối lệnh \"lặp lại [4] lần\"",
+            "B. Khối lệnh \"liên tục\"",
+            "C. Khối lệnh \"nếu - thì\"",
+            "D. Khối lệnh \"đợi 10 giây\""
+          ],
+          "correctOption": "A",
+          "answerAreaLines": 2,
+          "teacherAnswerKey": "Đáp án A: Hình vuông có 4 cạnh bằng nhau, nên dùng vòng lặp đúng 4 lần (di chuyển -> xoay 90 độ).",
+          "cognitiveLevel": "Nhận biết",
+          "sourceCitation": "SGK Tin học Lớp 5 - Bài \"Cấu trúc lặp\", Mục Khám phá 1",
+          "learningOutcomeLink": "Nhận diện đúng kiến thức trọng tâm của bài \"Cấu trúc lặp\"",
+          "isValid": true,
+          "isApproved": true,
+          "scoreValue": 1,
+          "validationErrors": []
+        },
+        {
+          "id": "ex-multiple_choice-1794329918225-4",
+          "type": "multiple_choice",
+          "title": "Câu 4: Trắc nghiệm chọn phương án đúng",
+          "instruction": "Khoanh tròn vào chữ cái đứng trước câu trả lời đúng nhất:",
+          "questionText": "Khi muốn chú mèo Scratch vẽ một hình vuông gồm 4 cạnh bằng nhau, khối lệnh lặp nào là lựa chọn tối ưu nhất?",
+          "content": "Khi muốn chú mèo Scratch vẽ một hình vuông gồm 4 cạnh bằng nhau, khối lệnh lặp nào là lựa chọn tối ưu nhất?\n\nA. Khối lệnh \"lặp lại [4] lần\"\nB. Khối lệnh \"liên tục\"\nC. Khối lệnh \"nếu - thì\"\nD. Khối lệnh \"đợi 10 giây\"",
+          "options": [
+            "A. Khối lệnh \"lặp lại [4] lần\"",
+            "B. Khối lệnh \"liên tục\"",
+            "C. Khối lệnh \"nếu - thì\"",
+            "D. Khối lệnh \"đợi 10 giây\""
+          ],
+          "correctOption": "A",
+          "answerAreaLines": 2,
+          "teacherAnswerKey": "Đáp án A: Hình vuông có 4 cạnh bằng nhau, nên dùng vòng lặp đúng 4 lần (di chuyển -> xoay 90 độ).",
+          "cognitiveLevel": "Nhận biết",
+          "sourceCitation": "SGK Tin học Lớp 5 - Bài \"Cấu trúc lặp\", Mục Khám phá 1",
+          "learningOutcomeLink": "Nhận diện đúng kiến thức trọng tâm của bài \"Cấu trúc lặp\"",
+          "isValid": true,
+          "isApproved": true,
+          "scoreValue": 1,
+          "validationErrors": []
+        },
+        {
+          "id": "ex-true_false-1794329918262-5",
+          "type": "true_false",
+          "title": "Câu 5: Xác định nhận định Đúng / Sai (Đ/S)",
+          "instruction": "Đọc kỹ nhận định dưới đây và chọn Đúng (Đ) hoặc Sai (S):",
+          "questionText": "Ngồi thẳng lưng, mắt cách màn hình từ 50 - 80cm giúp bảo vệ mắt và cột sống khi sử dụng máy tính.",
+          "content": "[   ]  Ngồi thẳng lưng, mắt cách màn hình từ 50 - 80cm giúp bảo vệ mắt và cột sống khi sử dụng máy tính.",
+          "isTrueStatement": true,
+          "answerAreaLines": 1,
+          "teacherAnswerKey": "Đáp án: ĐÚNG (Đ). Đây là nhận định chính xác theo chuẩn GDPT 2018.",
+          "cognitiveLevel": "Thông hiểu",
+          "sourceCitation": "SGK Tin học Lớp 5 - Bài \"Cấu trúc lặp\", Mục Khám phá 2 & Luyện tập",
+          "learningOutcomeLink": "Đánh giá tính đúng/sai của nhận định về \"Cấu trúc lặp\"",
+          "isValid": true,
+          "isApproved": true,
+          "scoreValue": 1,
+          "validationErrors": []
+        },
+        {
+          "id": "ex-true_false-1794329918299-6",
+          "type": "true_false",
+          "title": "Câu 6: Xác định nhận định Đúng / Sai (Đ/S)",
+          "instruction": "Đọc kỹ nhận định dưới đây và chọn Đúng (Đ) hoặc Sai (S):",
+          "questionText": "Có thể dùng tay ướt để chạm vào các cổng kết nối phía sau thân máy tính.",
+          "content": "[   ]  Có thể dùng tay ướt để chạm vào các cổng kết nối phía sau thân máy tính.",
+          "isTrueStatement": false,
+          "answerAreaLines": 1,
+          "teacherAnswerKey": "Đáp án: SAI (S). Nhận định này không đúng quy định hoặc trái với nguyên lý tin học.",
+          "cognitiveLevel": "Thông hiểu",
+          "sourceCitation": "SGK Tin học Lớp 5 - Bài \"Cấu trúc lặp\", Mục Khám phá 2 & Luyện tập",
+          "learningOutcomeLink": "Đánh giá tính đúng/sai của nhận định về \"Cấu trúc lặp\"",
+          "isValid": true,
+          "isApproved": true,
+          "scoreValue": 1,
+          "validationErrors": []
+        },
+        {
+          "id": "ex-matching-1794329918336-7",
+          "type": "matching",
+          "title": "Câu 7: Nối cột kiến thức tương ứng",
+          "instruction": "Nối nội dung ở Cột A với nội dung tương ứng ở Cột B:",
+          "questionText": "Nối khái niệm, đối tượng ở Cột A với chức năng, ý nghĩa tương ứng ở Cột B:",
+          "content": "1. Khối lệnh \"lặp lại [10] lần\" (repeat 10)   ----->   [ a) Thực hiện các lệnh bên trong đúng số lần đã chỉ định ]\n2. Khối lệnh \"liên tục\" (forever)   ----->   [ b) Lặp đi lặp lại các lệnh bên trong mãi mãi không dừng ]\n3. Khối lệnh \"đợi [1] giây\" (wait 1 secs)   ----->   [ c) Tạm dừng một khoảng thời gian trước khi chạy lệnh tiếp ]\n4. Khối lệnh \"dừng lại [tất cả]\" (stop all)   ----->   [ d) Dừng toàn bộ chương trình đang chạy trên sân khấu ]",
+          "matchingPairs": [
+            [
+              "1. Khối lệnh \"lặp lại [10] lần\" (repeat 10)",
+              "a) Thực hiện các lệnh bên trong đúng số lần đã chỉ định"
+            ],
+            [
+              "2. Khối lệnh \"liên tục\" (forever)",
+              "b) Lặp đi lặp lại các lệnh bên trong mãi mãi không dừng"
+            ],
+            [
+              "3. Khối lệnh \"đợi [1] giây\" (wait 1 secs)",
+              "c) Tạm dừng một khoảng thời gian trước khi chạy lệnh tiếp"
+            ],
+            [
+              "4. Khối lệnh \"dừng lại [tất cả]\" (stop all)",
+              "d) Dừng toàn bộ chương trình đang chạy trên sân khấu"
+            ]
+          ],
+          "columnALabel": "Cột A (Khái niệm / Mục tiêu)",
+          "columnBLabel": "Cột B (Ý nghĩa / Mô tả)",
+          "answerAreaLines": 3,
+          "teacherAnswerKey": "Đáp án nối: 1 - a | 2 - b | 3 - c | 4 - d (Đúng mỗi cặp đạt 0.5 điểm).",
+          "cognitiveLevel": "Thông hiểu",
+          "sourceCitation": "SGK Tin học Lớp 5 - Bài \"Cấu trúc lặp\", Mục Khám phá 2 & Luyện tập",
+          "learningOutcomeLink": "Liên kết chính xác các mối quan hệ kiến thức của \"Cấu trúc lặp\"",
+          "isValid": true,
+          "scoreValue": 1,
+          "validationErrors": [],
+          "isApproved": true
+        },
+        {
+          "id": "ex-matching-1794329918373-8",
+          "type": "matching",
+          "title": "Câu 8: Nối cột kiến thức tương ứng",
+          "instruction": "Nối nội dung ở Cột A với nội dung tương ứng ở Cột B:",
+          "questionText": "Nối khái niệm, đối tượng ở Cột A với chức năng, ý nghĩa tương ứng ở Cột B:",
+          "content": "1. Khối lệnh \"lặp lại [10] lần\" (repeat 10)   ----->   [ a) Thực hiện các lệnh bên trong đúng số lần đã chỉ định ]\n2. Khối lệnh \"liên tục\" (forever)   ----->   [ b) Lặp đi lặp lại các lệnh bên trong mãi mãi không dừng ]\n3. Khối lệnh \"đợi [1] giây\" (wait 1 secs)   ----->   [ c) Tạm dừng một khoảng thời gian trước khi chạy lệnh tiếp ]\n4. Khối lệnh \"dừng lại [tất cả]\" (stop all)   ----->   [ d) Dừng toàn bộ chương trình đang chạy trên sân khấu ]",
+          "matchingPairs": [
+            [
+              "1. Khối lệnh \"lặp lại [10] lần\" (repeat 10)",
+              "a) Thực hiện các lệnh bên trong đúng số lần đã chỉ định"
+            ],
+            [
+              "2. Khối lệnh \"liên tục\" (forever)",
+              "b) Lặp đi lặp lại các lệnh bên trong mãi mãi không dừng"
+            ],
+            [
+              "3. Khối lệnh \"đợi [1] giây\" (wait 1 secs)",
+              "c) Tạm dừng một khoảng thời gian trước khi chạy lệnh tiếp"
+            ],
+            [
+              "4. Khối lệnh \"dừng lại [tất cả]\" (stop all)",
+              "d) Dừng toàn bộ chương trình đang chạy trên sân khấu"
+            ]
+          ],
+          "columnALabel": "Cột A (Khái niệm / Mục tiêu)",
+          "columnBLabel": "Cột B (Ý nghĩa / Mô tả)",
+          "answerAreaLines": 3,
+          "teacherAnswerKey": "Đáp án nối: 1 - a | 2 - b | 3 - c | 4 - d (Đúng mỗi cặp đạt 0.5 điểm).",
+          "cognitiveLevel": "Vận dụng",
+          "sourceCitation": "SGK Tin học Lớp 5 - Bài \"Cấu trúc lặp\", Mục Vận dụng",
+          "learningOutcomeLink": "Liên kết chính xác các mối quan hệ kiến thức của \"Cấu trúc lặp\"",
+          "isValid": true,
+          "scoreValue": 1,
+          "validationErrors": [],
+          "isApproved": true
+        },
+        {
+          "id": "ex-short_answer-1794329918410-9",
+          "type": "short_answer",
+          "title": "Câu 9: Trả lời câu hỏi tự luận & Vận dụng",
+          "instruction": "Suy nghĩ và viết câu trả lời ngắn gọn, đầy đủ ý vào phần bên dưới:",
+          "questionText": "Em hãy nêu 2 lợi ích cụ thể nhất mà bài học \"Cấu trúc lặp\" mang lại cho em trong học tập hàng ngày:",
+          "content": "Em hãy nêu 2 lợi ích cụ thể nhất mà bài học \"Cấu trúc lặp\" mang lại cho em trong học tập hàng ngày:",
+          "answerAreaLines": 4,
+          "teacherAnswerKey": "Học sinh nêu được 2 ý đúng: nâng cao kỹ năng sử dụng máy tính, thực hành an toàn và tự tin hơn.",
+          "cognitiveLevel": "Vận dụng",
+          "sourceCitation": "SGK Tin học Lớp 5 - Bài \"Cấu trúc lặp\", Mục Vận dụng",
+          "learningOutcomeLink": "Vận dụng hiểu biết về \"Cấu trúc lặp\" để giải quyết tình huống thực tế",
+          "isValid": true,
+          "scoreValue": 1,
+          "validationErrors": [],
+          "isApproved": true
+        },
+        {
+          "id": "ex-practice_task-1794329918447-10",
+          "type": "practice_task",
+          "title": "Câu 10: Nhiệm vụ thực hành trên máy vi tính",
+          "instruction": "Thực hiện nhiệm vụ thao tác trên máy vi tính theo các bước sau:",
+          "questionText": "Thực hành: Nhiệm vụ máy tính bài \"Cấu trúc lặp\"",
+          "content": "Thực hành: Nhiệm vụ máy tính bài \"Cấu trúc lặp\"\n\nBước 1: Kéo khối lệnh \"Khi bấm vào [Lá cờ xanh]\".\nBước 2: Gắn khối lệnh \"liên tục\" từ nhóm Điều khiển.\nBước 3: Bên trong vòng lặp liên tục, đặt 2 khối: \"di chuyển 10 bước\" và \"nếu tiếp xúc với cạnh, bật lại\".\nBước 4: Nháy lá cờ xanh và quan sát chú mèo chạy qua lại liên tục.",
+          "practiceSteps": [
+            "Bước 1: Kéo khối lệnh \"Khi bấm vào [Lá cờ xanh]\".",
+            "Bước 2: Gắn khối lệnh \"liên tục\" từ nhóm Điều khiển.",
+            "Bước 3: Bên trong vòng lặp liên tục, đặt 2 khối: \"di chuyển 10 bước\" và \"nếu tiếp xúc với cạnh, bật lại\".",
+            "Bước 4: Nháy lá cờ xanh và quan sát chú mèo chạy qua lại liên tục."
+          ],
+          "practiceTaskDetails": {
+            "taskName": "Thực hành: Nhiệm vụ máy tính bài \"Cấu trúc lặp\"",
+            "steps": [
+              "Bước 1: Kéo khối lệnh \"Khi bấm vào [Lá cờ xanh]\".",
+              "Bước 2: Gắn khối lệnh \"liên tục\" từ nhóm Điều khiển.",
+              "Bước 3: Bên trong vòng lặp liên tục, đặt 2 khối: \"di chuyển 10 bước\" và \"nếu tiếp xúc với cạnh, bật lại\".",
+              "Bước 4: Nháy lá cờ xanh và quan sát chú mèo chạy qua lại liên tục."
+            ],
+            "expectedProduct": "Thư mục gốc và các thư mục con được tạo đúng vị trí, đặt tên chuẩn mực, không dấu lỗi.",
+            "rubric": "Tạo đúng thư mục gốc (3đ) + Tạo đủ 3 thư mục con (4đ) + Đặt tên khoa học, thao tác an toàn (3đ) = 10 điểm."
+          },
+          "answerAreaLines": 4,
+          "teacherAnswerKey": "Học sinh hoàn thành tạo cây thư mục trên máy tính theo 4 bước; Thầy/Cô kiểm tra trực tiếp và cho điểm tối đa 10đ.",
+          "cognitiveLevel": "Vận dụng",
+          "sourceCitation": "SGK Tin học Lớp 5 - Bài \"Cấu trúc lặp\", Mục Vận dụng",
+          "learningOutcomeLink": "Thực hành thành thạo thao tác tạo thư mục và tệp theo mô hình cây trong \"Cấu trúc lặp\"",
+          "isValid": true,
+          "isApproved": true,
+          "scoreValue": 1,
+          "validationErrors": []
+        }
+      ],
+      "bonusStarChallenge": "⭐ Thử thách sao vàng: Để chú mèo khi bật lại ở cạnh sân khấu không bị lộn ngược đầu xuống đất, em dùng khối lệnh nào? (set rotation style left-right)!",
+      "formatDistribution": {
+        "multiple_choice": 4,
+        "true_false": 2,
+        "matching": 2,
+        "short_answer": 1,
+        "practice_task": 1,
+        "fill_in_blank": 0,
+        "ordering": 0
+      },
+      "cognitiveDistribution": {
+        "recognition": 4,
+        "understanding": 3,
+        "application": 3
+      },
+      "createdAt": "2026-11-10T16:58:38.114Z"
+    },
+    "ws-1794329918197": {
+      "id": "ws-1794329918197",
+      "shareCode": "TH-158",
+      "schoolName": "TRƯỜNG TIỂU HỌC LẠC LONG QUÂN",
+      "grade": "Lớp 5",
+      "lessonTitle": "Bài 11. Cấu trúc lặp",
+      "studentType": "Phiếu thực hành",
+      "exercises": [
+        {
+          "id": "ex-multiple_choice-1794329918197-1",
+          "type": "multiple_choice",
+          "title": "Câu 1: Trắc nghiệm chọn phương án đúng",
+          "instruction": "Khoanh tròn vào chữ cái đứng trước câu trả lời đúng nhất:",
+          "questionText": "Khi muốn chú mèo Scratch vẽ một hình vuông gồm 4 cạnh bằng nhau, khối lệnh lặp nào là lựa chọn tối ưu nhất?",
+          "content": "Khi muốn chú mèo Scratch vẽ một hình vuông gồm 4 cạnh bằng nhau, khối lệnh lặp nào là lựa chọn tối ưu nhất?\n\nA. Khối lệnh \"lặp lại [4] lần\"\nB. Khối lệnh \"liên tục\"\nC. Khối lệnh \"nếu - thì\"\nD. Khối lệnh \"đợi 10 giây\"",
+          "options": [
+            "A. Khối lệnh \"lặp lại [4] lần\"",
+            "B. Khối lệnh \"liên tục\"",
+            "C. Khối lệnh \"nếu - thì\"",
+            "D. Khối lệnh \"đợi 10 giây\""
+          ],
+          "correctOption": "A",
+          "answerAreaLines": 2,
+          "teacherAnswerKey": "Đáp án A: Hình vuông có 4 cạnh bằng nhau, nên dùng vòng lặp đúng 4 lần (di chuyển -> xoay 90 độ).",
+          "cognitiveLevel": "Nhận biết",
+          "sourceCitation": "SGK Tin học Lớp 5 - Bài \"Cấu trúc lặp\", Mục Khám phá 1",
+          "learningOutcomeLink": "Nhận diện đúng kiến thức trọng tâm của bài \"Cấu trúc lặp\"",
+          "isValid": true,
+          "isApproved": true,
+          "scoreValue": 1,
+          "validationErrors": []
+        },
+        {
+          "id": "ex-multiple_choice-1794329918234-2",
+          "type": "multiple_choice",
+          "title": "Câu 2: Trắc nghiệm chọn phương án đúng",
+          "instruction": "Khoanh tròn vào chữ cái đứng trước câu trả lời đúng nhất:",
+          "questionText": "Khi muốn chú mèo Scratch vẽ một hình vuông gồm 4 cạnh bằng nhau, khối lệnh lặp nào là lựa chọn tối ưu nhất?",
+          "content": "Khi muốn chú mèo Scratch vẽ một hình vuông gồm 4 cạnh bằng nhau, khối lệnh lặp nào là lựa chọn tối ưu nhất?\n\nA. Khối lệnh \"lặp lại [4] lần\"\nB. Khối lệnh \"liên tục\"\nC. Khối lệnh \"nếu - thì\"\nD. Khối lệnh \"đợi 10 giây\"",
+          "options": [
+            "A. Khối lệnh \"lặp lại [4] lần\"",
+            "B. Khối lệnh \"liên tục\"",
+            "C. Khối lệnh \"nếu - thì\"",
+            "D. Khối lệnh \"đợi 10 giây\""
+          ],
+          "correctOption": "A",
+          "answerAreaLines": 2,
+          "teacherAnswerKey": "Đáp án A: Hình vuông có 4 cạnh bằng nhau, nên dùng vòng lặp đúng 4 lần (di chuyển -> xoay 90 độ).",
+          "cognitiveLevel": "Nhận biết",
+          "sourceCitation": "SGK Tin học Lớp 5 - Bài \"Cấu trúc lặp\", Mục Khám phá 1",
+          "learningOutcomeLink": "Nhận diện đúng kiến thức trọng tâm của bài \"Cấu trúc lặp\"",
+          "isValid": true,
+          "isApproved": true,
+          "scoreValue": 1,
+          "validationErrors": []
+        },
+        {
+          "id": "ex-multiple_choice-1794329918271-3",
+          "type": "multiple_choice",
+          "title": "Câu 3: Trắc nghiệm chọn phương án đúng",
+          "instruction": "Khoanh tròn vào chữ cái đứng trước câu trả lời đúng nhất:",
+          "questionText": "Khi muốn chú mèo Scratch vẽ một hình vuông gồm 4 cạnh bằng nhau, khối lệnh lặp nào là lựa chọn tối ưu nhất?",
+          "content": "Khi muốn chú mèo Scratch vẽ một hình vuông gồm 4 cạnh bằng nhau, khối lệnh lặp nào là lựa chọn tối ưu nhất?\n\nA. Khối lệnh \"lặp lại [4] lần\"\nB. Khối lệnh \"liên tục\"\nC. Khối lệnh \"nếu - thì\"\nD. Khối lệnh \"đợi 10 giây\"",
+          "options": [
+            "A. Khối lệnh \"lặp lại [4] lần\"",
+            "B. Khối lệnh \"liên tục\"",
+            "C. Khối lệnh \"nếu - thì\"",
+            "D. Khối lệnh \"đợi 10 giây\""
+          ],
+          "correctOption": "A",
+          "answerAreaLines": 2,
+          "teacherAnswerKey": "Đáp án A: Hình vuông có 4 cạnh bằng nhau, nên dùng vòng lặp đúng 4 lần (di chuyển -> xoay 90 độ).",
+          "cognitiveLevel": "Nhận biết",
+          "sourceCitation": "SGK Tin học Lớp 5 - Bài \"Cấu trúc lặp\", Mục Khám phá 1",
+          "learningOutcomeLink": "Nhận diện đúng kiến thức trọng tâm của bài \"Cấu trúc lặp\"",
+          "isValid": true,
+          "isApproved": true,
+          "scoreValue": 1,
+          "validationErrors": []
+        },
+        {
+          "id": "ex-multiple_choice-1794329918308-4",
+          "type": "multiple_choice",
+          "title": "Câu 4: Trắc nghiệm chọn phương án đúng",
+          "instruction": "Khoanh tròn vào chữ cái đứng trước câu trả lời đúng nhất:",
+          "questionText": "Khi muốn chú mèo Scratch vẽ một hình vuông gồm 4 cạnh bằng nhau, khối lệnh lặp nào là lựa chọn tối ưu nhất?",
+          "content": "Khi muốn chú mèo Scratch vẽ một hình vuông gồm 4 cạnh bằng nhau, khối lệnh lặp nào là lựa chọn tối ưu nhất?\n\nA. Khối lệnh \"lặp lại [4] lần\"\nB. Khối lệnh \"liên tục\"\nC. Khối lệnh \"nếu - thì\"\nD. Khối lệnh \"đợi 10 giây\"",
+          "options": [
+            "A. Khối lệnh \"lặp lại [4] lần\"",
+            "B. Khối lệnh \"liên tục\"",
+            "C. Khối lệnh \"nếu - thì\"",
+            "D. Khối lệnh \"đợi 10 giây\""
+          ],
+          "correctOption": "A",
+          "answerAreaLines": 2,
+          "teacherAnswerKey": "Đáp án A: Hình vuông có 4 cạnh bằng nhau, nên dùng vòng lặp đúng 4 lần (di chuyển -> xoay 90 độ).",
+          "cognitiveLevel": "Nhận biết",
+          "sourceCitation": "SGK Tin học Lớp 5 - Bài \"Cấu trúc lặp\", Mục Khám phá 1",
+          "learningOutcomeLink": "Nhận diện đúng kiến thức trọng tâm của bài \"Cấu trúc lặp\"",
+          "isValid": true,
+          "isApproved": true,
+          "scoreValue": 1,
+          "validationErrors": []
+        },
+        {
+          "id": "ex-true_false-1794329918345-5",
+          "type": "true_false",
+          "title": "Câu 5: Xác định nhận định Đúng / Sai (Đ/S)",
+          "instruction": "Đọc kỹ nhận định dưới đây và chọn Đúng (Đ) hoặc Sai (S):",
+          "questionText": "Ngồi thẳng lưng, mắt cách màn hình từ 50 - 80cm giúp bảo vệ mắt và cột sống khi sử dụng máy tính.",
+          "content": "[   ]  Ngồi thẳng lưng, mắt cách màn hình từ 50 - 80cm giúp bảo vệ mắt và cột sống khi sử dụng máy tính.",
+          "isTrueStatement": true,
+          "answerAreaLines": 1,
+          "teacherAnswerKey": "Đáp án: ĐÚNG (Đ). Đây là nhận định chính xác theo chuẩn GDPT 2018.",
+          "cognitiveLevel": "Thông hiểu",
+          "sourceCitation": "SGK Tin học Lớp 5 - Bài \"Cấu trúc lặp\", Mục Khám phá 2 & Luyện tập",
+          "learningOutcomeLink": "Đánh giá tính đúng/sai của nhận định về \"Cấu trúc lặp\"",
+          "isValid": true,
+          "isApproved": true,
+          "scoreValue": 1,
+          "validationErrors": []
+        },
+        {
+          "id": "ex-true_false-1794329918382-6",
+          "type": "true_false",
+          "title": "Câu 6: Xác định nhận định Đúng / Sai (Đ/S)",
+          "instruction": "Đọc kỹ nhận định dưới đây và chọn Đúng (Đ) hoặc Sai (S):",
+          "questionText": "Có thể dùng tay ướt để chạm vào các cổng kết nối phía sau thân máy tính.",
+          "content": "[   ]  Có thể dùng tay ướt để chạm vào các cổng kết nối phía sau thân máy tính.",
+          "isTrueStatement": false,
+          "answerAreaLines": 1,
+          "teacherAnswerKey": "Đáp án: SAI (S). Nhận định này không đúng quy định hoặc trái với nguyên lý tin học.",
+          "cognitiveLevel": "Thông hiểu",
+          "sourceCitation": "SGK Tin học Lớp 5 - Bài \"Cấu trúc lặp\", Mục Khám phá 2 & Luyện tập",
+          "learningOutcomeLink": "Đánh giá tính đúng/sai của nhận định về \"Cấu trúc lặp\"",
+          "isValid": true,
+          "isApproved": true,
+          "scoreValue": 1,
+          "validationErrors": []
+        },
+        {
+          "id": "ex-matching-1794329918419-7",
+          "type": "matching",
+          "title": "Câu 7: Nối cột kiến thức tương ứng",
+          "instruction": "Nối nội dung ở Cột A với nội dung tương ứng ở Cột B:",
+          "questionText": "Nối khái niệm, đối tượng ở Cột A với chức năng, ý nghĩa tương ứng ở Cột B:",
+          "content": "1. Khối lệnh \"lặp lại [10] lần\" (repeat 10)   ----->   [ a) Thực hiện các lệnh bên trong đúng số lần đã chỉ định ]\n2. Khối lệnh \"liên tục\" (forever)   ----->   [ b) Lặp đi lặp lại các lệnh bên trong mãi mãi không dừng ]\n3. Khối lệnh \"đợi [1] giây\" (wait 1 secs)   ----->   [ c) Tạm dừng một khoảng thời gian trước khi chạy lệnh tiếp ]\n4. Khối lệnh \"dừng lại [tất cả]\" (stop all)   ----->   [ d) Dừng toàn bộ chương trình đang chạy trên sân khấu ]",
+          "matchingPairs": [
+            [
+              "1. Khối lệnh \"lặp lại [10] lần\" (repeat 10)",
+              "a) Thực hiện các lệnh bên trong đúng số lần đã chỉ định"
+            ],
+            [
+              "2. Khối lệnh \"liên tục\" (forever)",
+              "b) Lặp đi lặp lại các lệnh bên trong mãi mãi không dừng"
+            ],
+            [
+              "3. Khối lệnh \"đợi [1] giây\" (wait 1 secs)",
+              "c) Tạm dừng một khoảng thời gian trước khi chạy lệnh tiếp"
+            ],
+            [
+              "4. Khối lệnh \"dừng lại [tất cả]\" (stop all)",
+              "d) Dừng toàn bộ chương trình đang chạy trên sân khấu"
+            ]
+          ],
+          "columnALabel": "Cột A (Khái niệm / Mục tiêu)",
+          "columnBLabel": "Cột B (Ý nghĩa / Mô tả)",
+          "answerAreaLines": 3,
+          "teacherAnswerKey": "Đáp án nối: 1 - a | 2 - b | 3 - c | 4 - d (Đúng mỗi cặp đạt 0.5 điểm).",
+          "cognitiveLevel": "Thông hiểu",
+          "sourceCitation": "SGK Tin học Lớp 5 - Bài \"Cấu trúc lặp\", Mục Khám phá 2 & Luyện tập",
+          "learningOutcomeLink": "Liên kết chính xác các mối quan hệ kiến thức của \"Cấu trúc lặp\"",
+          "isValid": true,
+          "scoreValue": 1,
+          "validationErrors": [],
+          "isApproved": true
+        },
+        {
+          "id": "ex-matching-1794329918456-8",
+          "type": "matching",
+          "title": "Câu 8: Nối cột kiến thức tương ứng",
+          "instruction": "Nối nội dung ở Cột A với nội dung tương ứng ở Cột B:",
+          "questionText": "Nối khái niệm, đối tượng ở Cột A với chức năng, ý nghĩa tương ứng ở Cột B:",
+          "content": "1. Khối lệnh \"lặp lại [10] lần\" (repeat 10)   ----->   [ a) Thực hiện các lệnh bên trong đúng số lần đã chỉ định ]\n2. Khối lệnh \"liên tục\" (forever)   ----->   [ b) Lặp đi lặp lại các lệnh bên trong mãi mãi không dừng ]\n3. Khối lệnh \"đợi [1] giây\" (wait 1 secs)   ----->   [ c) Tạm dừng một khoảng thời gian trước khi chạy lệnh tiếp ]\n4. Khối lệnh \"dừng lại [tất cả]\" (stop all)   ----->   [ d) Dừng toàn bộ chương trình đang chạy trên sân khấu ]",
+          "matchingPairs": [
+            [
+              "1. Khối lệnh \"lặp lại [10] lần\" (repeat 10)",
+              "a) Thực hiện các lệnh bên trong đúng số lần đã chỉ định"
+            ],
+            [
+              "2. Khối lệnh \"liên tục\" (forever)",
+              "b) Lặp đi lặp lại các lệnh bên trong mãi mãi không dừng"
+            ],
+            [
+              "3. Khối lệnh \"đợi [1] giây\" (wait 1 secs)",
+              "c) Tạm dừng một khoảng thời gian trước khi chạy lệnh tiếp"
+            ],
+            [
+              "4. Khối lệnh \"dừng lại [tất cả]\" (stop all)",
+              "d) Dừng toàn bộ chương trình đang chạy trên sân khấu"
+            ]
+          ],
+          "columnALabel": "Cột A (Khái niệm / Mục tiêu)",
+          "columnBLabel": "Cột B (Ý nghĩa / Mô tả)",
+          "answerAreaLines": 3,
+          "teacherAnswerKey": "Đáp án nối: 1 - a | 2 - b | 3 - c | 4 - d (Đúng mỗi cặp đạt 0.5 điểm).",
+          "cognitiveLevel": "Vận dụng",
+          "sourceCitation": "SGK Tin học Lớp 5 - Bài \"Cấu trúc lặp\", Mục Vận dụng",
+          "learningOutcomeLink": "Liên kết chính xác các mối quan hệ kiến thức của \"Cấu trúc lặp\"",
+          "isValid": true,
+          "scoreValue": 1,
+          "validationErrors": [],
+          "isApproved": true
+        },
+        {
+          "id": "ex-short_answer-1794329918493-9",
+          "type": "short_answer",
+          "title": "Câu 9: Trả lời câu hỏi tự luận & Vận dụng",
+          "instruction": "Suy nghĩ và viết câu trả lời ngắn gọn, đầy đủ ý vào phần bên dưới:",
+          "questionText": "Em hãy nêu 2 lợi ích cụ thể nhất mà bài học \"Cấu trúc lặp\" mang lại cho em trong học tập hàng ngày:",
+          "content": "Em hãy nêu 2 lợi ích cụ thể nhất mà bài học \"Cấu trúc lặp\" mang lại cho em trong học tập hàng ngày:",
+          "answerAreaLines": 4,
+          "teacherAnswerKey": "Học sinh nêu được 2 ý đúng: nâng cao kỹ năng sử dụng máy tính, thực hành an toàn và tự tin hơn.",
+          "cognitiveLevel": "Vận dụng",
+          "sourceCitation": "SGK Tin học Lớp 5 - Bài \"Cấu trúc lặp\", Mục Vận dụng",
+          "learningOutcomeLink": "Vận dụng hiểu biết về \"Cấu trúc lặp\" để giải quyết tình huống thực tế",
+          "isValid": true,
+          "scoreValue": 1,
+          "validationErrors": [],
+          "isApproved": true
+        },
+        {
+          "id": "ex-practice_task-1794329918530-10",
+          "type": "practice_task",
+          "title": "Câu 10: Nhiệm vụ thực hành trên máy vi tính",
+          "instruction": "Thực hiện nhiệm vụ thao tác trên máy vi tính theo các bước sau:",
+          "questionText": "Thực hành: Nhiệm vụ máy tính bài \"Cấu trúc lặp\"",
+          "content": "Thực hành: Nhiệm vụ máy tính bài \"Cấu trúc lặp\"\n\nBước 1: Kéo khối lệnh \"Khi bấm vào [Lá cờ xanh]\".\nBước 2: Gắn khối lệnh \"liên tục\" từ nhóm Điều khiển.\nBước 3: Bên trong vòng lặp liên tục, đặt 2 khối: \"di chuyển 10 bước\" và \"nếu tiếp xúc với cạnh, bật lại\".\nBước 4: Nháy lá cờ xanh và quan sát chú mèo chạy qua lại liên tục.",
+          "practiceSteps": [
+            "Bước 1: Kéo khối lệnh \"Khi bấm vào [Lá cờ xanh]\".",
+            "Bước 2: Gắn khối lệnh \"liên tục\" từ nhóm Điều khiển.",
+            "Bước 3: Bên trong vòng lặp liên tục, đặt 2 khối: \"di chuyển 10 bước\" và \"nếu tiếp xúc với cạnh, bật lại\".",
+            "Bước 4: Nháy lá cờ xanh và quan sát chú mèo chạy qua lại liên tục."
+          ],
+          "practiceTaskDetails": {
+            "taskName": "Thực hành: Nhiệm vụ máy tính bài \"Cấu trúc lặp\"",
+            "steps": [
+              "Bước 1: Kéo khối lệnh \"Khi bấm vào [Lá cờ xanh]\".",
+              "Bước 2: Gắn khối lệnh \"liên tục\" từ nhóm Điều khiển.",
+              "Bước 3: Bên trong vòng lặp liên tục, đặt 2 khối: \"di chuyển 10 bước\" và \"nếu tiếp xúc với cạnh, bật lại\".",
+              "Bước 4: Nháy lá cờ xanh và quan sát chú mèo chạy qua lại liên tục."
+            ],
+            "expectedProduct": "Thư mục gốc và các thư mục con được tạo đúng vị trí, đặt tên chuẩn mực, không dấu lỗi.",
+            "rubric": "Tạo đúng thư mục gốc (3đ) + Tạo đủ 3 thư mục con (4đ) + Đặt tên khoa học, thao tác an toàn (3đ) = 10 điểm."
+          },
+          "answerAreaLines": 4,
+          "teacherAnswerKey": "Học sinh hoàn thành tạo cây thư mục trên máy tính theo 4 bước; Thầy/Cô kiểm tra trực tiếp và cho điểm tối đa 10đ.",
+          "cognitiveLevel": "Vận dụng",
+          "sourceCitation": "SGK Tin học Lớp 5 - Bài \"Cấu trúc lặp\", Mục Vận dụng",
+          "learningOutcomeLink": "Thực hành thành thạo thao tác tạo thư mục và tệp theo mô hình cây trong \"Cấu trúc lặp\"",
+          "isValid": true,
+          "isApproved": true,
+          "scoreValue": 1,
+          "validationErrors": []
+        }
+      ],
+      "bonusStarChallenge": "⭐ Thử thách sao vàng: Để chú mèo khi bật lại ở cạnh sân khấu không bị lộn ngược đầu xuống đất, em dùng khối lệnh nào? (set rotation style left-right)!",
+      "formatDistribution": {
+        "multiple_choice": 4,
+        "true_false": 2,
+        "matching": 2,
+        "short_answer": 1,
+        "practice_task": 1,
+        "fill_in_blank": 0,
+        "ordering": 0
+      },
+      "cognitiveDistribution": {
+        "recognition": 4,
+        "understanding": 3,
+        "application": 3
+      },
+      "createdAt": "2026-11-10T16:58:38.199Z"
+    },
+    "TH-158": {
+      "id": "ws-1794329918197",
+      "shareCode": "TH-158",
+      "schoolName": "TRƯỜNG TIỂU HỌC LẠC LONG QUÂN",
+      "grade": "Lớp 5",
+      "lessonTitle": "Bài 11. Cấu trúc lặp",
+      "studentType": "Phiếu thực hành",
+      "exercises": [
+        {
+          "id": "ex-multiple_choice-1794329918197-1",
+          "type": "multiple_choice",
+          "title": "Câu 1: Trắc nghiệm chọn phương án đúng",
+          "instruction": "Khoanh tròn vào chữ cái đứng trước câu trả lời đúng nhất:",
+          "questionText": "Khi muốn chú mèo Scratch vẽ một hình vuông gồm 4 cạnh bằng nhau, khối lệnh lặp nào là lựa chọn tối ưu nhất?",
+          "content": "Khi muốn chú mèo Scratch vẽ một hình vuông gồm 4 cạnh bằng nhau, khối lệnh lặp nào là lựa chọn tối ưu nhất?\n\nA. Khối lệnh \"lặp lại [4] lần\"\nB. Khối lệnh \"liên tục\"\nC. Khối lệnh \"nếu - thì\"\nD. Khối lệnh \"đợi 10 giây\"",
+          "options": [
+            "A. Khối lệnh \"lặp lại [4] lần\"",
+            "B. Khối lệnh \"liên tục\"",
+            "C. Khối lệnh \"nếu - thì\"",
+            "D. Khối lệnh \"đợi 10 giây\""
+          ],
+          "correctOption": "A",
+          "answerAreaLines": 2,
+          "teacherAnswerKey": "Đáp án A: Hình vuông có 4 cạnh bằng nhau, nên dùng vòng lặp đúng 4 lần (di chuyển -> xoay 90 độ).",
+          "cognitiveLevel": "Nhận biết",
+          "sourceCitation": "SGK Tin học Lớp 5 - Bài \"Cấu trúc lặp\", Mục Khám phá 1",
+          "learningOutcomeLink": "Nhận diện đúng kiến thức trọng tâm của bài \"Cấu trúc lặp\"",
+          "isValid": true,
+          "isApproved": true,
+          "scoreValue": 1,
+          "validationErrors": []
+        },
+        {
+          "id": "ex-multiple_choice-1794329918234-2",
+          "type": "multiple_choice",
+          "title": "Câu 2: Trắc nghiệm chọn phương án đúng",
+          "instruction": "Khoanh tròn vào chữ cái đứng trước câu trả lời đúng nhất:",
+          "questionText": "Khi muốn chú mèo Scratch vẽ một hình vuông gồm 4 cạnh bằng nhau, khối lệnh lặp nào là lựa chọn tối ưu nhất?",
+          "content": "Khi muốn chú mèo Scratch vẽ một hình vuông gồm 4 cạnh bằng nhau, khối lệnh lặp nào là lựa chọn tối ưu nhất?\n\nA. Khối lệnh \"lặp lại [4] lần\"\nB. Khối lệnh \"liên tục\"\nC. Khối lệnh \"nếu - thì\"\nD. Khối lệnh \"đợi 10 giây\"",
+          "options": [
+            "A. Khối lệnh \"lặp lại [4] lần\"",
+            "B. Khối lệnh \"liên tục\"",
+            "C. Khối lệnh \"nếu - thì\"",
+            "D. Khối lệnh \"đợi 10 giây\""
+          ],
+          "correctOption": "A",
+          "answerAreaLines": 2,
+          "teacherAnswerKey": "Đáp án A: Hình vuông có 4 cạnh bằng nhau, nên dùng vòng lặp đúng 4 lần (di chuyển -> xoay 90 độ).",
+          "cognitiveLevel": "Nhận biết",
+          "sourceCitation": "SGK Tin học Lớp 5 - Bài \"Cấu trúc lặp\", Mục Khám phá 1",
+          "learningOutcomeLink": "Nhận diện đúng kiến thức trọng tâm của bài \"Cấu trúc lặp\"",
+          "isValid": true,
+          "isApproved": true,
+          "scoreValue": 1,
+          "validationErrors": []
+        },
+        {
+          "id": "ex-multiple_choice-1794329918271-3",
+          "type": "multiple_choice",
+          "title": "Câu 3: Trắc nghiệm chọn phương án đúng",
+          "instruction": "Khoanh tròn vào chữ cái đứng trước câu trả lời đúng nhất:",
+          "questionText": "Khi muốn chú mèo Scratch vẽ một hình vuông gồm 4 cạnh bằng nhau, khối lệnh lặp nào là lựa chọn tối ưu nhất?",
+          "content": "Khi muốn chú mèo Scratch vẽ một hình vuông gồm 4 cạnh bằng nhau, khối lệnh lặp nào là lựa chọn tối ưu nhất?\n\nA. Khối lệnh \"lặp lại [4] lần\"\nB. Khối lệnh \"liên tục\"\nC. Khối lệnh \"nếu - thì\"\nD. Khối lệnh \"đợi 10 giây\"",
+          "options": [
+            "A. Khối lệnh \"lặp lại [4] lần\"",
+            "B. Khối lệnh \"liên tục\"",
+            "C. Khối lệnh \"nếu - thì\"",
+            "D. Khối lệnh \"đợi 10 giây\""
+          ],
+          "correctOption": "A",
+          "answerAreaLines": 2,
+          "teacherAnswerKey": "Đáp án A: Hình vuông có 4 cạnh bằng nhau, nên dùng vòng lặp đúng 4 lần (di chuyển -> xoay 90 độ).",
+          "cognitiveLevel": "Nhận biết",
+          "sourceCitation": "SGK Tin học Lớp 5 - Bài \"Cấu trúc lặp\", Mục Khám phá 1",
+          "learningOutcomeLink": "Nhận diện đúng kiến thức trọng tâm của bài \"Cấu trúc lặp\"",
+          "isValid": true,
+          "isApproved": true,
+          "scoreValue": 1,
+          "validationErrors": []
+        },
+        {
+          "id": "ex-multiple_choice-1794329918308-4",
+          "type": "multiple_choice",
+          "title": "Câu 4: Trắc nghiệm chọn phương án đúng",
+          "instruction": "Khoanh tròn vào chữ cái đứng trước câu trả lời đúng nhất:",
+          "questionText": "Khi muốn chú mèo Scratch vẽ một hình vuông gồm 4 cạnh bằng nhau, khối lệnh lặp nào là lựa chọn tối ưu nhất?",
+          "content": "Khi muốn chú mèo Scratch vẽ một hình vuông gồm 4 cạnh bằng nhau, khối lệnh lặp nào là lựa chọn tối ưu nhất?\n\nA. Khối lệnh \"lặp lại [4] lần\"\nB. Khối lệnh \"liên tục\"\nC. Khối lệnh \"nếu - thì\"\nD. Khối lệnh \"đợi 10 giây\"",
+          "options": [
+            "A. Khối lệnh \"lặp lại [4] lần\"",
+            "B. Khối lệnh \"liên tục\"",
+            "C. Khối lệnh \"nếu - thì\"",
+            "D. Khối lệnh \"đợi 10 giây\""
+          ],
+          "correctOption": "A",
+          "answerAreaLines": 2,
+          "teacherAnswerKey": "Đáp án A: Hình vuông có 4 cạnh bằng nhau, nên dùng vòng lặp đúng 4 lần (di chuyển -> xoay 90 độ).",
+          "cognitiveLevel": "Nhận biết",
+          "sourceCitation": "SGK Tin học Lớp 5 - Bài \"Cấu trúc lặp\", Mục Khám phá 1",
+          "learningOutcomeLink": "Nhận diện đúng kiến thức trọng tâm của bài \"Cấu trúc lặp\"",
+          "isValid": true,
+          "isApproved": true,
+          "scoreValue": 1,
+          "validationErrors": []
+        },
+        {
+          "id": "ex-true_false-1794329918345-5",
+          "type": "true_false",
+          "title": "Câu 5: Xác định nhận định Đúng / Sai (Đ/S)",
+          "instruction": "Đọc kỹ nhận định dưới đây và chọn Đúng (Đ) hoặc Sai (S):",
+          "questionText": "Ngồi thẳng lưng, mắt cách màn hình từ 50 - 80cm giúp bảo vệ mắt và cột sống khi sử dụng máy tính.",
+          "content": "[   ]  Ngồi thẳng lưng, mắt cách màn hình từ 50 - 80cm giúp bảo vệ mắt và cột sống khi sử dụng máy tính.",
+          "isTrueStatement": true,
+          "answerAreaLines": 1,
+          "teacherAnswerKey": "Đáp án: ĐÚNG (Đ). Đây là nhận định chính xác theo chuẩn GDPT 2018.",
+          "cognitiveLevel": "Thông hiểu",
+          "sourceCitation": "SGK Tin học Lớp 5 - Bài \"Cấu trúc lặp\", Mục Khám phá 2 & Luyện tập",
+          "learningOutcomeLink": "Đánh giá tính đúng/sai của nhận định về \"Cấu trúc lặp\"",
+          "isValid": true,
+          "isApproved": true,
+          "scoreValue": 1,
+          "validationErrors": []
+        },
+        {
+          "id": "ex-true_false-1794329918382-6",
+          "type": "true_false",
+          "title": "Câu 6: Xác định nhận định Đúng / Sai (Đ/S)",
+          "instruction": "Đọc kỹ nhận định dưới đây và chọn Đúng (Đ) hoặc Sai (S):",
+          "questionText": "Có thể dùng tay ướt để chạm vào các cổng kết nối phía sau thân máy tính.",
+          "content": "[   ]  Có thể dùng tay ướt để chạm vào các cổng kết nối phía sau thân máy tính.",
+          "isTrueStatement": false,
+          "answerAreaLines": 1,
+          "teacherAnswerKey": "Đáp án: SAI (S). Nhận định này không đúng quy định hoặc trái với nguyên lý tin học.",
+          "cognitiveLevel": "Thông hiểu",
+          "sourceCitation": "SGK Tin học Lớp 5 - Bài \"Cấu trúc lặp\", Mục Khám phá 2 & Luyện tập",
+          "learningOutcomeLink": "Đánh giá tính đúng/sai của nhận định về \"Cấu trúc lặp\"",
+          "isValid": true,
+          "isApproved": true,
+          "scoreValue": 1,
+          "validationErrors": []
+        },
+        {
+          "id": "ex-matching-1794329918419-7",
+          "type": "matching",
+          "title": "Câu 7: Nối cột kiến thức tương ứng",
+          "instruction": "Nối nội dung ở Cột A với nội dung tương ứng ở Cột B:",
+          "questionText": "Nối khái niệm, đối tượng ở Cột A với chức năng, ý nghĩa tương ứng ở Cột B:",
+          "content": "1. Khối lệnh \"lặp lại [10] lần\" (repeat 10)   ----->   [ a) Thực hiện các lệnh bên trong đúng số lần đã chỉ định ]\n2. Khối lệnh \"liên tục\" (forever)   ----->   [ b) Lặp đi lặp lại các lệnh bên trong mãi mãi không dừng ]\n3. Khối lệnh \"đợi [1] giây\" (wait 1 secs)   ----->   [ c) Tạm dừng một khoảng thời gian trước khi chạy lệnh tiếp ]\n4. Khối lệnh \"dừng lại [tất cả]\" (stop all)   ----->   [ d) Dừng toàn bộ chương trình đang chạy trên sân khấu ]",
+          "matchingPairs": [
+            [
+              "1. Khối lệnh \"lặp lại [10] lần\" (repeat 10)",
+              "a) Thực hiện các lệnh bên trong đúng số lần đã chỉ định"
+            ],
+            [
+              "2. Khối lệnh \"liên tục\" (forever)",
+              "b) Lặp đi lặp lại các lệnh bên trong mãi mãi không dừng"
+            ],
+            [
+              "3. Khối lệnh \"đợi [1] giây\" (wait 1 secs)",
+              "c) Tạm dừng một khoảng thời gian trước khi chạy lệnh tiếp"
+            ],
+            [
+              "4. Khối lệnh \"dừng lại [tất cả]\" (stop all)",
+              "d) Dừng toàn bộ chương trình đang chạy trên sân khấu"
+            ]
+          ],
+          "columnALabel": "Cột A (Khái niệm / Mục tiêu)",
+          "columnBLabel": "Cột B (Ý nghĩa / Mô tả)",
+          "answerAreaLines": 3,
+          "teacherAnswerKey": "Đáp án nối: 1 - a | 2 - b | 3 - c | 4 - d (Đúng mỗi cặp đạt 0.5 điểm).",
+          "cognitiveLevel": "Thông hiểu",
+          "sourceCitation": "SGK Tin học Lớp 5 - Bài \"Cấu trúc lặp\", Mục Khám phá 2 & Luyện tập",
+          "learningOutcomeLink": "Liên kết chính xác các mối quan hệ kiến thức của \"Cấu trúc lặp\"",
+          "isValid": true,
+          "scoreValue": 1,
+          "validationErrors": [],
+          "isApproved": true
+        },
+        {
+          "id": "ex-matching-1794329918456-8",
+          "type": "matching",
+          "title": "Câu 8: Nối cột kiến thức tương ứng",
+          "instruction": "Nối nội dung ở Cột A với nội dung tương ứng ở Cột B:",
+          "questionText": "Nối khái niệm, đối tượng ở Cột A với chức năng, ý nghĩa tương ứng ở Cột B:",
+          "content": "1. Khối lệnh \"lặp lại [10] lần\" (repeat 10)   ----->   [ a) Thực hiện các lệnh bên trong đúng số lần đã chỉ định ]\n2. Khối lệnh \"liên tục\" (forever)   ----->   [ b) Lặp đi lặp lại các lệnh bên trong mãi mãi không dừng ]\n3. Khối lệnh \"đợi [1] giây\" (wait 1 secs)   ----->   [ c) Tạm dừng một khoảng thời gian trước khi chạy lệnh tiếp ]\n4. Khối lệnh \"dừng lại [tất cả]\" (stop all)   ----->   [ d) Dừng toàn bộ chương trình đang chạy trên sân khấu ]",
+          "matchingPairs": [
+            [
+              "1. Khối lệnh \"lặp lại [10] lần\" (repeat 10)",
+              "a) Thực hiện các lệnh bên trong đúng số lần đã chỉ định"
+            ],
+            [
+              "2. Khối lệnh \"liên tục\" (forever)",
+              "b) Lặp đi lặp lại các lệnh bên trong mãi mãi không dừng"
+            ],
+            [
+              "3. Khối lệnh \"đợi [1] giây\" (wait 1 secs)",
+              "c) Tạm dừng một khoảng thời gian trước khi chạy lệnh tiếp"
+            ],
+            [
+              "4. Khối lệnh \"dừng lại [tất cả]\" (stop all)",
+              "d) Dừng toàn bộ chương trình đang chạy trên sân khấu"
+            ]
+          ],
+          "columnALabel": "Cột A (Khái niệm / Mục tiêu)",
+          "columnBLabel": "Cột B (Ý nghĩa / Mô tả)",
+          "answerAreaLines": 3,
+          "teacherAnswerKey": "Đáp án nối: 1 - a | 2 - b | 3 - c | 4 - d (Đúng mỗi cặp đạt 0.5 điểm).",
+          "cognitiveLevel": "Vận dụng",
+          "sourceCitation": "SGK Tin học Lớp 5 - Bài \"Cấu trúc lặp\", Mục Vận dụng",
+          "learningOutcomeLink": "Liên kết chính xác các mối quan hệ kiến thức của \"Cấu trúc lặp\"",
+          "isValid": true,
+          "scoreValue": 1,
+          "validationErrors": [],
+          "isApproved": true
+        },
+        {
+          "id": "ex-short_answer-1794329918493-9",
+          "type": "short_answer",
+          "title": "Câu 9: Trả lời câu hỏi tự luận & Vận dụng",
+          "instruction": "Suy nghĩ và viết câu trả lời ngắn gọn, đầy đủ ý vào phần bên dưới:",
+          "questionText": "Em hãy nêu 2 lợi ích cụ thể nhất mà bài học \"Cấu trúc lặp\" mang lại cho em trong học tập hàng ngày:",
+          "content": "Em hãy nêu 2 lợi ích cụ thể nhất mà bài học \"Cấu trúc lặp\" mang lại cho em trong học tập hàng ngày:",
+          "answerAreaLines": 4,
+          "teacherAnswerKey": "Học sinh nêu được 2 ý đúng: nâng cao kỹ năng sử dụng máy tính, thực hành an toàn và tự tin hơn.",
+          "cognitiveLevel": "Vận dụng",
+          "sourceCitation": "SGK Tin học Lớp 5 - Bài \"Cấu trúc lặp\", Mục Vận dụng",
+          "learningOutcomeLink": "Vận dụng hiểu biết về \"Cấu trúc lặp\" để giải quyết tình huống thực tế",
+          "isValid": true,
+          "scoreValue": 1,
+          "validationErrors": [],
+          "isApproved": true
+        },
+        {
+          "id": "ex-practice_task-1794329918530-10",
+          "type": "practice_task",
+          "title": "Câu 10: Nhiệm vụ thực hành trên máy vi tính",
+          "instruction": "Thực hiện nhiệm vụ thao tác trên máy vi tính theo các bước sau:",
+          "questionText": "Thực hành: Nhiệm vụ máy tính bài \"Cấu trúc lặp\"",
+          "content": "Thực hành: Nhiệm vụ máy tính bài \"Cấu trúc lặp\"\n\nBước 1: Kéo khối lệnh \"Khi bấm vào [Lá cờ xanh]\".\nBước 2: Gắn khối lệnh \"liên tục\" từ nhóm Điều khiển.\nBước 3: Bên trong vòng lặp liên tục, đặt 2 khối: \"di chuyển 10 bước\" và \"nếu tiếp xúc với cạnh, bật lại\".\nBước 4: Nháy lá cờ xanh và quan sát chú mèo chạy qua lại liên tục.",
+          "practiceSteps": [
+            "Bước 1: Kéo khối lệnh \"Khi bấm vào [Lá cờ xanh]\".",
+            "Bước 2: Gắn khối lệnh \"liên tục\" từ nhóm Điều khiển.",
+            "Bước 3: Bên trong vòng lặp liên tục, đặt 2 khối: \"di chuyển 10 bước\" và \"nếu tiếp xúc với cạnh, bật lại\".",
+            "Bước 4: Nháy lá cờ xanh và quan sát chú mèo chạy qua lại liên tục."
+          ],
+          "practiceTaskDetails": {
+            "taskName": "Thực hành: Nhiệm vụ máy tính bài \"Cấu trúc lặp\"",
+            "steps": [
+              "Bước 1: Kéo khối lệnh \"Khi bấm vào [Lá cờ xanh]\".",
+              "Bước 2: Gắn khối lệnh \"liên tục\" từ nhóm Điều khiển.",
+              "Bước 3: Bên trong vòng lặp liên tục, đặt 2 khối: \"di chuyển 10 bước\" và \"nếu tiếp xúc với cạnh, bật lại\".",
+              "Bước 4: Nháy lá cờ xanh và quan sát chú mèo chạy qua lại liên tục."
+            ],
+            "expectedProduct": "Thư mục gốc và các thư mục con được tạo đúng vị trí, đặt tên chuẩn mực, không dấu lỗi.",
+            "rubric": "Tạo đúng thư mục gốc (3đ) + Tạo đủ 3 thư mục con (4đ) + Đặt tên khoa học, thao tác an toàn (3đ) = 10 điểm."
+          },
+          "answerAreaLines": 4,
+          "teacherAnswerKey": "Học sinh hoàn thành tạo cây thư mục trên máy tính theo 4 bước; Thầy/Cô kiểm tra trực tiếp và cho điểm tối đa 10đ.",
+          "cognitiveLevel": "Vận dụng",
+          "sourceCitation": "SGK Tin học Lớp 5 - Bài \"Cấu trúc lặp\", Mục Vận dụng",
+          "learningOutcomeLink": "Thực hành thành thạo thao tác tạo thư mục và tệp theo mô hình cây trong \"Cấu trúc lặp\"",
+          "isValid": true,
+          "isApproved": true,
+          "scoreValue": 1,
+          "validationErrors": []
+        }
+      ],
+      "bonusStarChallenge": "⭐ Thử thách sao vàng: Để chú mèo khi bật lại ở cạnh sân khấu không bị lộn ngược đầu xuống đất, em dùng khối lệnh nào? (set rotation style left-right)!",
+      "formatDistribution": {
+        "multiple_choice": 4,
+        "true_false": 2,
+        "matching": 2,
+        "short_answer": 1,
+        "practice_task": 1,
+        "fill_in_blank": 0,
+        "ordering": 0
+      },
+      "cognitiveDistribution": {
+        "recognition": 4,
+        "understanding": 3,
+        "application": 3
+      },
+      "createdAt": "2026-11-10T16:58:38.199Z"
+    }
+  },
+  "submissions": {},
+  "games": {
+    "game-mat-1794151205086": {
+      "id": "game-mat-1794151205086",
+      "sourceMaterialId": "mat-1794151058245",
+      "title": "Trò chơi Tin học: Bài 1. Thông tin và quyết định",
+      "grade": "Lớp 3",
+      "lessonTitle": "Bài 1. Thông tin và quyết định",
+      "gameType": "speed_quiz",
+      "difficulty": "Vừa",
+      "timePerQuestionSeconds": 20,
+      "questions": [
+        {
+          "id": "q-1",
+          "question": "Trong bài học \"Bài 1. Thông tin và quyết định\", đâu là thao tác ĐÚNG khi sử dụng máy tính?",
+          "options": [
+            "Ngồi thẳng lưng, giữ khoảng cách mắt hợp lý",
+            "Đập mạnh bàn phím khi gặp câu hỏi khó",
+            "Để đồ ăn và nước ngọt bên cạnh bàn máy",
+            "Tự ý rút dây cắm nguồn điện phía sau máy"
+          ],
+          "correctAnswerIndex": 0,
+          "explanation": "Ngồi thẳng lưng giúp bảo vệ cột sống và thị lực của học sinh tiểu học!",
+          "hint": "Bảo vệ sức khỏe là trên hết em nhé!",
+          "icon": "🖥️",
+          "sourceCitation": "SGK Tin học Lớp 3 - Nội dung trọng tâm bài học",
+          "cognitiveLevel": "Nhận biết",
+          "learningOutcomeLink": "Nhận biết tư thế ngồi và an toàn điện"
+        },
+        {
+          "id": "q-2",
+          "question": "Để lưu lại sản phẩm sau khi hoàn thành bài thực hành, em thường nhấn tổ hợp phím nào?",
+          "options": [
+            "Ctrl + S",
+            "Ctrl + C",
+            "Ctrl + V",
+            "Ctrl + Z"
+          ],
+          "correctAnswerIndex": 0,
+          "explanation": "Ctrl + S (Save) là phím tắt thần kỳ giúp em lưu bài an toàn vào máy tính.",
+          "hint": "Chữ S là viết tắt của từ \"Save\" trong tiếng Anh!",
+          "icon": "💾",
+          "sourceCitation": "Tài liệu hướng dẫn thực hành Tin học Lớp 3",
+          "cognitiveLevel": "Thông hiểu",
+          "learningOutcomeLink": "Kỹ năng lưu trữ sản phẩm số"
+        },
+        {
+          "id": "q-3",
+          "question": "Nếu máy tính bất ngờ phát ra tiếng kêu lạ hoặc có mùi khét, em cần làm gì?",
+          "options": [
+            "Báo ngay cho Thầy/Cô giáo phụ trách",
+            "Tự tháo vỏ máy ra xem bên trong",
+            "Đổ nước vào khe tản nhiệt của máy",
+            "Giữ im lặng và tiếp tục dùng máy"
+          ],
+          "correctAnswerIndex": 0,
+          "explanation": "Luôn báo ngay cho Thầy/Cô giáo để xử lý an toàn, tuyệt đối không tự ý chạm vào dây điện.",
+          "hint": "Báo cho người lớn có chuyên môn xử lý!",
+          "icon": "🚨",
+          "sourceCitation": "Quy tắc an toàn phòng máy Tin học Lớp 3",
+          "cognitiveLevel": "Vận dụng",
+          "learningOutcomeLink": "Xử lý tình huống an toàn phòng máy"
+        }
+      ],
+      "createdAt": "2026-11-08T15:20:05.086Z"
+    }
+  },
+  "gameSessions": {},
+  "materials": {},
+  "questionBank": {},
+  "sheetsConfig": {},
+  "appConfig": {},
+  "worksheetJobs": {},
+  "materialAnalysisJobs": {}
+}
